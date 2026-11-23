@@ -2800,6 +2800,9 @@
     "app.R": {
       "checksum": "94dd332fef443de9185cb22c0a93915b"
     },
+    "CITATION.cff": {
+      "checksum": "48c027171599937d051db526569e8672"
+    },
     "DESCRIPTION": {
       "checksum": "f703811d162d419456971262194ad137"
     },
@@ -2867,7 +2870,7 @@
       "checksum": "aa2a6995c44df81a9cc7a2e5a5336f7e"
     },
     "R/mod_about.R": {
-      "checksum": "8ab9058514e053dbb534888f7baf8978"
+      "checksum": "b42520d13566d0cece475edd870bd619"
     },
     "R/mod_test.R": {
       "checksum": "ec4b612742bfc58692d98838398c8ded"
