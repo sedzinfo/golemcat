@@ -31,7 +31,7 @@
   margin: (x: 2cm, top: 2cm, bottom: 2.1cm),
   background: context if here().page() == 1 {
     place(top, rect(width: 100%, height: 8.2cm, fill: gradient.linear(navy, rgb("#2b3f8f"), angle: 20deg)))
-    // a soft row of the five trait colours along the foot of the band
+    // a soft row of the five trait colors along the foot of the band
     place(top, dy: 8.2cm, grid(
       columns: (1fr,) * 5,
       ..trait-colors.values().map(c => rect(width: 100%, height: 3pt, fill: c)),
