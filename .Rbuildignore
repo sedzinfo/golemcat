@@ -16,3 +16,4 @@
 ^docs$
 ^pkgdown$
 ^CITATION\.cff$
+^man/figures$
