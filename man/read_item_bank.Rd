@@ -31,7 +31,8 @@ latent distribution of the scale, which \code{mirt} estimates. Optional columns:
 before the fit. Other columns are ignored.
 }
 \examples{
-bank <- read_item_bank(system.file("extdata", "ipip50_items.csv", package = "golemcat"))
+bank <- read_item_bank(items_csv = system.file("extdata", "ipip50_items.csv",
+                                               package = "golemcat"))
 head(bank[, c("scale", "question", "reverse", "lambdaj")])
 }
 \seealso{

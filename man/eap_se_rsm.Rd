@@ -47,7 +47,7 @@ bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
                nrow = 5,
                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
 x <- c(4, 3, 2, 1, 0)
-eap_se_rsm(theta = eap_est_rsm(bank, x), bank = bank, x = x)
+eap_se_rsm(theta = eap_est_rsm(bank = bank, x = x), bank = bank, x = x)
 }
 \seealso{
 Other rating scale model:

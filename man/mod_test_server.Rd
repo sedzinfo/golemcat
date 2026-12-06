@@ -23,7 +23,7 @@ in order, and shows the results (\code{\link{cat_results}}) when it ends.
 \examples{
 \dontrun{
 # inside app_server():
-mod_test_server("test", ipip50(), se_threshold = 0.40)
+mod_test_server(id = "test", questionnaire = ipip50(), se_threshold = 0.40)
 }
 }
 \keyword{internal}

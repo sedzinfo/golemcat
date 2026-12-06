@@ -110,13 +110,13 @@ The engine and the session logic are also functions, for scripts and simulations
 ```r
 library(golemcat)
 q <- ipip50()
-s <- cat_start(q$bank, scales = "Extraversion", se_threshold = 0.40)
+s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.40)
 while (s$stage == "testing") {
-  cat(cat_item(s)$question, "\n")
-  s <- cat_answer(s, 4) # the answer, 1 to 5
+  cat(cat_item(s = s)$question, "\n")
+  s <- cat_answer(s = s, answer = 4) # the answer, 1 to 5
 }
-cat_results(s)
-report_pdf(cat_results(s), "profile.pdf", q$bank) # needs typst or quarto
+cat_results(s = s)
+report_pdf(res = cat_results(s = s), file = "profile.pdf", bank = q$bank) # needs typst or quarto
 ```
 
 Any questionnaire fitted with the rating scale model of `mirt` (`itemtype = "rsm"`) can be

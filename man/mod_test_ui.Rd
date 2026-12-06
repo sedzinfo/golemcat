@@ -18,7 +18,7 @@ at a time with a progress bar, and at the end a profile of the five traits.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(mod_test_ui("test"))
+shiny::fluidPage(mod_test_ui(id = "test"))
 }
 }
 \keyword{internal}

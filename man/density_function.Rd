@@ -22,7 +22,7 @@ It returns the same result as \code{stats::dnorm()}.
 }
 \examples{
 v <- seq(-3, 3, by = 0.1)
-all.equal(density_function(v), dnorm(v))
+all.equal(density_function(x = v), dnorm(v))
 }
 \seealso{
 Other rating scale model:

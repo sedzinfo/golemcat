@@ -18,7 +18,7 @@
 #'
 #' @examples
 #' v <- seq(-3, 3, by = 0.1)
-#' all.equal(density_function(v), dnorm(v))
+#' all.equal(density_function(x = v), dnorm(v))
 density_function <- function(x, mean = 0, sd = 1) {
   # exp(1), not the literal 2.71828, which is accurate to 6 digits only and moves the EAP
   # estimate in the 7th decimal
@@ -79,8 +79,8 @@ integrate_cat <- function(x, y) {
 #'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
 #'                nrow = 5,
 #'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
-#' Pi_rsm(theta = 0, bank)$Pi
-#' rowSums(Pi_rsm(theta = 0, bank)$Pi) # each item's probabilities add up to 1
+#' Pi_rsm(theta = 0, bank = bank)$Pi
+#' rowSums(Pi_rsm(theta = 0, bank = bank)$Pi) # each item's probabilities add up to 1
 Pi_rsm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   ncat <- ncol(bank)
@@ -129,8 +129,8 @@ Pi_rsm <- function(theta, bank, D = 1) {
 #'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
 #'                nrow = 5,
 #'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
-#' Ii_rsm(theta = 0, bank)
-#' sum(Ii_rsm(theta = 0, bank)$Ii) # test information
+#' Ii_rsm(theta = 0, bank = bank)
+#' sum(Ii_rsm(theta = 0, bank = bank)$Ii) # test information
 Ii_rsm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   prob <- Pi_rsm(theta, bank, D = D)
@@ -167,19 +167,20 @@ Ii_rsm <- function(theta, bank, D = 1) {
 #'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
 #'                nrow = 5,
 #'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
-#' next_item_rsm(theta = 0, bank)
-#' next_item_rsm(theta = 1.5, bank, out = c(4, 5))
+#' next_item_rsm(theta = 0, bank = bank)
+#' next_item_rsm(theta = 1.5, bank = bank, out = c(4, 5))
 #' # a short adaptive test
 #' responses <- c()
 #' administered <- c()
 #' theta <- 0
 #' for (step in 1:4) {
-#'   item <- next_item_rsm(theta, bank, out = administered)$item
+#'   item <- next_item_rsm(theta = theta, bank = bank, out = administered)$item
 #'   administered <- c(administered, item)
 #'   responses <- c(responses, 4) # the answer, scored 0 to 4
-#'   theta <- eap_est_rsm(bank[administered, , drop = FALSE], responses)
+#'   theta <- eap_est_rsm(bank = bank[administered, , drop = FALSE], x = responses)
+#'   se <- eap_se_rsm(theta = theta, bank = bank[administered, , drop = FALSE], x = responses)
 #'   cat("step", step, "item", item, "theta", round(theta, 4),
-#'       "se", round(eap_se_rsm(theta, bank[administered, , drop = FALSE], responses), 4), "\n")
+#'       "se", round(se, 4), "\n")
 #' }
 next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
   bank <- rbind(bank)
@@ -242,7 +243,7 @@ likelihood_rsm <- function(theta, bank, x, D = 1) {
 #'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
 #'                nrow = 5,
 #'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
-#' eap_est_rsm(bank, c(4, 3, 2, 1, 0))
+#' eap_est_rsm(bank = bank, x = c(4, 3, 2, 1, 0))
 eap_est_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(s) {
     res <- NULL
@@ -284,7 +285,7 @@ eap_est_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 
 #'                nrow = 5,
 #'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
 #' x <- c(4, 3, 2, 1, 0)
-#' eap_se_rsm(theta = eap_est_rsm(bank, x), bank = bank, x = x)
+#' eap_se_rsm(theta = eap_est_rsm(bank = bank, x = x), bank = bank, x = x)
 eap_se_rsm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(X) {
     res <- NULL

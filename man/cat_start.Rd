@@ -35,9 +35,9 @@ a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
 }
 \examples{
 q <- ipip50()
-s <- cat_start(q$bank, scales = "Extraversion", se_threshold = 0.45)
-while (s$stage == "testing") s <- cat_answer(s, 4) # always "Moderately accurate"
-cat_results(s)
+s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+cat_results(s = s)
 s$log
 }
 \seealso{

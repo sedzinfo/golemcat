@@ -20,7 +20,7 @@ Reads the answer options of a questionnaire: a csv with the columns \code{value}
 there must be exactly the values 1 to 5.
 }
 \examples{
-read_likert(system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
+read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
 }
 \seealso{
 Other item bank:

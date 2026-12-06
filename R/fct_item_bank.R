@@ -41,7 +41,8 @@
 #' @export
 #'
 #' @examples
-#' bank <- read_item_bank(system.file("extdata", "ipip50_items.csv", package = "golemcat"))
+#' bank <- read_item_bank(items_csv = system.file("extdata", "ipip50_items.csv",
+#'                                                package = "golemcat"))
 #' head(bank[, c("scale", "question", "reverse", "lambdaj")])
 read_item_bank <- function(items_csv) {
   d <- utils::read.csv(items_csv, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
@@ -98,7 +99,7 @@ read_item_bank <- function(items_csv) {
 #' @export
 #'
 #' @examples
-#' read_likert(system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
+#' read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
 read_likert <- function(likert_csv) {
   l <- utils::read.csv(likert_csv, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
   if (!all(c("value", "label") %in% names(l))) stop(likert_csv, " must have columns value and label", call. = FALSE)
@@ -158,8 +159,9 @@ ipip50 <- function() {
 #'
 #' @examples
 #' \dontrun{
-#' bank <- read_item_bank("items.csv")
-#' validate_item_bank_against_mirt(bank[bank$scale == "Openness", ], model_openness)
+#' bank <- read_item_bank(items_csv = "items.csv")
+#' validate_item_bank_against_mirt(bank_scale = bank[bank$scale == "Openness", ],
+#'                                 mirt_model = model_openness)
 #' }
 validate_item_bank_against_mirt <- function(bank_scale, mirt_model, thetas = seq(-4, 4, 0.5), tol = 1e-6) {
   if (!requireNamespace("mirt", quietly = TRUE)) stop("mirt is required to validate", call. = FALSE)

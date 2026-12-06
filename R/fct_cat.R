@@ -30,9 +30,9 @@
 #'
 #' @examples
 #' q <- ipip50()
-#' s <- cat_start(q$bank, scales = "Extraversion", se_threshold = 0.45)
-#' while (s$stage == "testing") s <- cat_answer(s, 4) # always "Moderately accurate"
-#' cat_results(s)
+#' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+#' cat_results(s = s)
 #' s$log
 cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
   scales <- as.character(scales)
@@ -98,8 +98,8 @@ cat_start_scale <- function(s, idx) {
 #' @export
 #'
 #' @examples
-#' s <- cat_start(ipip50()$bank, scales = "Openness")
-#' cat_item(s)
+#' s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+#' cat_item(s = s)
 cat_item <- function(s) {
   if (s$stage != "testing") return(NULL)
   row <- s$scale_meta[s$current_item, ]
@@ -123,8 +123,8 @@ cat_item <- function(s) {
 #' @export
 #'
 #' @examples
-#' s <- cat_start(ipip50()$bank, scales = "Openness")
-#' s <- cat_answer(s, 5)
+#' s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+#' s <- cat_answer(s = s, answer = 5)
 #' s$progress
 cat_answer <- function(s, answer) {
   if (s$stage != "testing") stop("the test is already done", call. = FALSE)
@@ -192,9 +192,9 @@ cat_answer <- function(s, answer) {
 #' @export
 #'
 #' @examples
-#' s <- cat_start(ipip50()$bank, scales = c("Openness", "Neuroticism"))
-#' while (s$stage == "testing") s <- cat_answer(s, 2)
-#' cat_results(s)
+#' s <- cat_start(bank = ipip50()$bank, scales = c("Openness", "Neuroticism"))
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
+#' cat_results(s = s)
 cat_results <- function(s) {
   p <- s$progress
   data.frame(

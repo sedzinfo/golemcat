@@ -21,8 +21,8 @@ next item of the scale or, when the scale stops, moves to the next scale or ends
 test.
 }
 \examples{
-s <- cat_start(ipip50()$bank, scales = "Openness")
-s <- cat_answer(s, 5)
+s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+s <- cat_answer(s = s, answer = 5)
 s$progress
 }
 \seealso{

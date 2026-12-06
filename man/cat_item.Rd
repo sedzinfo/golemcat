@@ -18,8 +18,8 @@ A list with the \code{scale}, the \code{stem} (\code{NA} when the bank has
 The item to show now
 }
 \examples{
-s <- cat_start(ipip50()$bank, scales = "Openness")
-cat_item(s)
+s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+cat_item(s = s)
 }
 \seealso{
 Other CAT session:

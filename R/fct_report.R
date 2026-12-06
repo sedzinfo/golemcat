@@ -102,9 +102,9 @@ report_data <- function(res, bank) {
 #' @examples
 #' \dontrun{
 #' q <- ipip50()
-#' s <- cat_start(q$bank, unique(q$bank$scale))
-#' while (s$stage == "testing") s <- cat_answer(s, sample(1:5, 1))
-#' report_pdf(cat_results(s), "profile.pdf", q$bank)
+#' s <- cat_start(bank = q$bank, scales = unique(q$bank$scale))
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
+#' report_pdf(res = cat_results(s = s), file = "profile.pdf", bank = q$bank)
 #' }
 report_pdf <- function(res, file, bank = ipip50()$bank, date = Sys.Date()) {
   typst <- typst_command()

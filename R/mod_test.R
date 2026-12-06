@@ -12,7 +12,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(mod_test_ui("test"))
+#' shiny::fluidPage(mod_test_ui(id = "test"))
 #' }
 mod_test_ui <- function(id) {
   ns <- NS(id)
@@ -39,7 +39,7 @@ mod_test_ui <- function(id) {
 #' @examples
 #' \dontrun{
 #' # inside app_server():
-#' mod_test_server("test", ipip50(), se_threshold = 0.40)
+#' mod_test_server(id = "test", questionnaire = ipip50(), se_threshold = 0.40)
 #' }
 mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
   moduleServer(id, function(input, output, session) {
