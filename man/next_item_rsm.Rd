@@ -33,10 +33,14 @@ current ability estimate. Under the rating scale model this is the item whose
 the same item as \code{catR::nextItem(model = "RSM", criterion = "MFI")}.
 }
 \examples{
-bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-                 rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-               nrow = 5,
-               dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+bank <- matrix(
+  c(
+    -0.560, -0.230, 1.559, 0.071, 0.129,
+    rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+  ),
+  nrow = 5,
+  dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+)
 next_item_rsm(theta = 0, bank = bank)
 next_item_rsm(theta = 1.5, bank = bank, out = c(4, 5))
 # a short adaptive test
@@ -49,8 +53,10 @@ for (step in 1:4) {
   responses <- c(responses, 4) # the answer, scored 0 to 4
   theta <- eap_est_rsm(bank = bank[administered, , drop = FALSE], x = responses)
   se <- eap_se_rsm(theta = theta, bank = bank[administered, , drop = FALSE], x = responses)
-  cat("step", step, "item", item, "theta", round(theta, 4),
-      "se", round(se, 4), "\n")
+  cat(
+    "step", step, "item", item, "theta", round(theta, 4),
+    "se", round(se, 4), "\n"
+  )
 }
 }
 \seealso{

@@ -32,7 +32,8 @@ before the fit. Other columns are ignored.
 }
 \examples{
 bank <- read_item_bank(items_csv = system.file("extdata", "ipip50_items.csv",
-                                               package = "golemcat"))
+  package = "golemcat"
+))
 head(bank[, c("scale", "question", "reverse", "lambdaj")])
 }
 \seealso{

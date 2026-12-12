@@ -42,7 +42,8 @@
 #'
 #' @examples
 #' bank <- read_item_bank(items_csv = system.file("extdata", "ipip50_items.csv",
-#'                                                package = "golemcat"))
+#'   package = "golemcat"
+#' ))
 #' head(bank[, c("scale", "question", "reverse", "lambdaj")])
 read_item_bank <- function(items_csv) {
   d <- utils::read.csv(items_csv, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
@@ -160,8 +161,10 @@ ipip50 <- function() {
 #' @examples
 #' \dontrun{
 #' bank <- read_item_bank(items_csv = "items.csv")
-#' validate_item_bank_against_mirt(bank_scale = bank[bank$scale == "Openness", ],
-#'                                 mirt_model = model_openness)
+#' validate_item_bank_against_mirt(
+#'   bank_scale = bank[bank$scale == "Openness", ],
+#'   mirt_model = model_openness
+#' )
 #' }
 validate_item_bank_against_mirt <- function(bank_scale, mirt_model, thetas = seq(-4, 4, 0.5), tol = 1e-6) {
   if (!requireNamespace("mirt", quietly = TRUE)) stop("mirt is required to validate", call. = FALSE)

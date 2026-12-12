@@ -17,6 +17,4 @@ options("golem.app.prod" = TRUE)
 run_app(analytics = TRUE, keep_alive = FALSE)
 
 
-
-
 # rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")

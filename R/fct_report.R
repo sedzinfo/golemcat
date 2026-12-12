@@ -19,11 +19,17 @@
 #' golemcat:::typst_command()
 typst_command <- function() {
   env <- Sys.getenv("GOLEMCAT_TYPST")
-  if (nzchar(env) && file.exists(env)) return(list(cmd = env, args = character(0)))
+  if (nzchar(env) && file.exists(env)) {
+    return(list(cmd = env, args = character(0)))
+  }
   typst <- Sys.which("typst")
-  if (nzchar(typst)) return(list(cmd = unname(typst), args = character(0)))
+  if (nzchar(typst)) {
+    return(list(cmd = unname(typst), args = character(0)))
+  }
   quarto <- Sys.which("quarto")
-  if (nzchar(quarto)) return(list(cmd = unname(quarto), args = "typst"))
+  if (nzchar(quarto)) {
+    return(list(cmd = unname(quarto), args = "typst"))
+  }
   NULL
 }
 ##########################################################################################

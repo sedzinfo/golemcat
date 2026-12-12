@@ -47,7 +47,7 @@ test_that("reversed items move the estimate the other way", {
     cat_answer(s, answer)$progress$theta
   }
   expect_gt(one(plain_item, 5), 0) # "Get stressed out easily": very accurate -> higher
-  expect_lt(one(rev_item, 5), 0)   # "Am relaxed most of the time": very accurate -> lower
+  expect_lt(one(rev_item, 5), 0) # "Am relaxed most of the time": very accurate -> lower
 })
 
 test_that("cat_results() gives percentiles, and bad input is refused", {

@@ -39,10 +39,14 @@ quadrature over \code{nqp} points from \code{lower} to \code{upper}. It returns 
 same result as \code{catR::eapEst(model = "RSM")}.
 }
 \examples{
-bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-                 rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-               nrow = 5,
-               dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+bank <- matrix(
+  c(
+    -0.560, -0.230, 1.559, 0.071, 0.129,
+    rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+  ),
+  nrow = 5,
+  dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+)
 eap_est_rsm(bank = bank, x = c(4, 3, 2, 1, 0))
 }
 \seealso{

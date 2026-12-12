@@ -101,7 +101,9 @@ cat_start_scale <- function(s, idx) {
 #' s <- cat_start(bank = ipip50()$bank, scales = "Openness")
 #' cat_item(s = s)
 cat_item <- function(s) {
-  if (s$stage != "testing") return(NULL)
+  if (s$stage != "testing") {
+    return(NULL)
+  }
   row <- s$scale_meta[s$current_item, ]
   list(scale = row$scale, stem = row$stem, question = row$question)
 }

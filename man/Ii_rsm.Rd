@@ -28,10 +28,14 @@ the sum of the item information. It returns the same result as
 \code{catR::Ii(model = "RSM")}.
 }
 \examples{
-bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-                 rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-               nrow = 5,
-               dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+bank <- matrix(
+  c(
+    -0.560, -0.230, 1.559, 0.071, 0.129,
+    rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+  ),
+  nrow = 5,
+  dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+)
 Ii_rsm(theta = 0, bank = bank)
 sum(Ii_rsm(theta = 0, bank = bank)$Ii) # test information
 }

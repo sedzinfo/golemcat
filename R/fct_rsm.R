@@ -75,10 +75,14 @@ integrate_cat <- function(x, y) {
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' Pi_rsm(theta = 0, bank = bank)$Pi
 #' rowSums(Pi_rsm(theta = 0, bank = bank)$Pi) # each item's probabilities add up to 1
 Pi_rsm <- function(theta, bank, D = 1) {
@@ -125,10 +129,14 @@ Pi_rsm <- function(theta, bank, D = 1) {
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' Ii_rsm(theta = 0, bank = bank)
 #' sum(Ii_rsm(theta = 0, bank = bank)$Ii) # test information
 Ii_rsm <- function(theta, bank, D = 1) {
@@ -163,10 +171,14 @@ Ii_rsm <- function(theta, bank, D = 1) {
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' next_item_rsm(theta = 0, bank = bank)
 #' next_item_rsm(theta = 1.5, bank = bank, out = c(4, 5))
 #' # a short adaptive test
@@ -179,8 +191,10 @@ Ii_rsm <- function(theta, bank, D = 1) {
 #'   responses <- c(responses, 4) # the answer, scored 0 to 4
 #'   theta <- eap_est_rsm(bank = bank[administered, , drop = FALSE], x = responses)
 #'   se <- eap_se_rsm(theta = theta, bank = bank[administered, , drop = FALSE], x = responses)
-#'   cat("step", step, "item", item, "theta", round(theta, 4),
-#'       "se", round(se, 4), "\n")
+#'   cat(
+#'     "step", step, "item", item, "theta", round(theta, 4),
+#'     "se", round(se, 4), "\n"
+#'   )
 #' }
 next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
   bank <- rbind(bank)
@@ -209,10 +223,14 @@ next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 1) {
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' likelihood_rsm(theta = 0, bank = bank, x = c(4, 3, 2, 1, 0))
 likelihood_rsm <- function(theta, bank, x, D = 1) {
   prob <- Pi_rsm(theta, bank, D = D)$Pi
@@ -239,22 +257,28 @@ likelihood_rsm <- function(theta, bank, x, D = 1) {
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' eap_est_rsm(bank = bank, x = c(4, 3, 2, 1, 0))
 eap_est_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(s) {
     res <- NULL
-    for (i in 1:length(s))
+    for (i in 1:length(s)) {
       res[i] <- s[i] * density_function(s[i], priorPar[1], priorPar[2]) * likelihood_rsm(s[i], bank, x, D = D)
+    }
     return(res)
   }
   h <- function(s) {
     res <- NULL
-    for (i in 1:length(s))
+    for (i in 1:length(s)) {
       res[i] <- density_function(s[i], priorPar[1], priorPar[2]) * likelihood_rsm(s[i], bank, x, D = D)
+    }
     return(res)
   }
   X <- seq(from = lower, to = upper, length = nqp)
@@ -280,23 +304,29 @@ eap_est_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 
 #' @export
 #'
 #' @examples
-#' bank <- matrix(c(-0.560, -0.230, 1.559, 0.071, 0.129,
-#'                  rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)),
-#'                nrow = 5,
-#'                dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4")))
+#' bank <- matrix(
+#'   c(
+#'     -0.560, -0.230, 1.559, 0.071, 0.129,
+#'     rep(1.715, 5), rep(0.461, 5), rep(-1.265, 5), rep(-0.687, 5)
+#'   ),
+#'   nrow = 5,
+#'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
+#' )
 #' x <- c(4, 3, 2, 1, 0)
 #' eap_se_rsm(theta = eap_est_rsm(bank = bank, x = x), bank = bank, x = x)
 eap_se_rsm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(X) {
     res <- NULL
-    for (i in 1:length(X))
+    for (i in 1:length(X)) {
       res[i] <- (X[i] - theta)^2 * density_function(X[i], priorPar[1], priorPar[2]) * likelihood_rsm(X[i], bank, x, D = D)
+    }
     return(res)
   }
   h <- function(X) {
     res <- NULL
-    for (i in 1:length(X))
+    for (i in 1:length(X)) {
       res[i] <- density_function(X[i], priorPar[1], priorPar[2]) * likelihood_rsm(X[i], bank, x, D = D)
+    }
     return(res)
   }
   X <- seq(from = lower, to = upper, length = nqp)
