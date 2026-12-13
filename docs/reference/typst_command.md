@@ -19,5 +19,10 @@ A list with `cmd`, the program, and `args`, the arguments that go before
 
 ``` r
 golemcat:::typst_command()
-#> NULL
+#> $cmd
+#> [1] "C:\\PROGRA~1\\RStudio\\RESOUR~1\\app\\bin\\quarto\\bin\\quarto.exe"
+#> 
+#> $args
+#> [1] "typst"
+#> 
 ```
