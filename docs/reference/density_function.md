@@ -43,6 +43,6 @@ Other rating scale model:
 
 ``` r
 v <- seq(-3, 3, by = 0.1)
-all.equal(density_function(v), dnorm(v))
+all.equal(density_function(x = v), dnorm(v))
 #> [1] TRUE
 ```

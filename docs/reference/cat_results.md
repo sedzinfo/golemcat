@@ -33,9 +33,9 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(ipip50()$bank, scales = c("Openness", "Neuroticism"))
-while (s$stage == "testing") s <- cat_answer(s, 2)
-cat_results(s)
+s <- cat_start(bank = ipip50()$bank, scales = c("Openness", "Neuroticism"))
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
+cat_results(s = s)
 #>         scale      theta        se percentile answered total    status
 #> 1    Openness -1.3686299 0.4290122   8.555749        7    10 completed
 #> 2 Neuroticism -0.8605767 0.4240015  19.473561        6    10 completed

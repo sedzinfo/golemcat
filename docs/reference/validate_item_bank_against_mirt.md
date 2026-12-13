@@ -52,7 +52,10 @@ Other item bank:
 
 ``` r
 if (FALSE) { # \dontrun{
-bank <- read_item_bank("items.csv")
-validate_item_bank_against_mirt(bank[bank$scale == "Openness", ], model_openness)
+bank <- read_item_bank(items_csv = "items.csv")
+validate_item_bank_against_mirt(
+  bank_scale = bank[bank$scale == "Openness", ],
+  mirt_model = model_openness
+)
 } # }
 ```

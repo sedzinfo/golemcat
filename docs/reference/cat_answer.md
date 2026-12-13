@@ -35,8 +35,8 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(ipip50()$bank, scales = "Openness")
-s <- cat_answer(s, 5)
+s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+s <- cat_answer(s = s, answer = 5)
 s$progress
 #>      scale total answered     theta        se      status
 #> 1 Openness    10        1 0.8563326 0.8264911 in progress

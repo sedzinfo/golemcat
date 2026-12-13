@@ -45,7 +45,9 @@ Other item bank:
 ## Examples
 
 ``` r
-bank <- read_item_bank(system.file("extdata", "ipip50_items.csv", package = "golemcat"))
+bank <- read_item_bank(items_csv = system.file("extdata", "ipip50_items.csv",
+  package = "golemcat"
+))
 head(bank[, c("scale", "question", "reverse", "lambdaj")])
 #>           scale                                        question reverse      lambdaj
 #> 1 Agreeableness                     I make people feel at ease.   FALSE  0.005745269

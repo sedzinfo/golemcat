@@ -17,3 +17,4 @@
 ^pkgdown$
 ^CITATION\.cff$
 ^man/figures$
+^TODO\.md$

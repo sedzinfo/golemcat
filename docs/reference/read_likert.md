@@ -32,7 +32,7 @@ Other item bank:
 ## Examples
 
 ``` r
-read_likert(system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
+read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
 #>   value                           label
 #> 1     1                 Very inaccurate
 #> 2     2           Moderately inaccurate

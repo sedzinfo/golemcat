@@ -37,6 +37,6 @@ None. Called for its side effect of registering the module server.
 ``` r
 if (FALSE) { # \dontrun{
 # inside app_server():
-mod_test_server("test", ipip50(), se_threshold = 0.40)
+mod_test_server(id = "test", questionnaire = ipip50(), se_threshold = 0.40)
 } # }
 ```

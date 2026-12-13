@@ -29,8 +29,8 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(ipip50()$bank, scales = "Openness")
-cat_item(s)
+s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+cat_item(s = s)
 #> $scale
 #> [1] "Openness"
 #> 
