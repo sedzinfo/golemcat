@@ -8,6 +8,12 @@
 #' @return A data frame with the columns \code{scale}, \code{about}, \code{low} and
 #'   \code{high}, one row per trait of \code{\link{ipip50}}.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' trait_info()
+#' trait_info()$scale
+#' }
 trait_info <- function() {
   data.frame(
     scale = c("Openness", "Conscientiousness", "Extraversion", "Agreeableness", "Neuroticism"),
@@ -44,6 +50,11 @@ trait_info <- function() {
 #'
 #' @return A character vector such as \code{"higher than about 72\% of people"}.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' percentile_text(p = c(5, 50, 72, 100))
+#' }
 percentile_text <- function(p) {
   p <- pmin(pmax(round(p), 1), 99)
   ifelse(p >= 50,

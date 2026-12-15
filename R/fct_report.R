@@ -42,6 +42,11 @@ typst_command <- function() {
 #'
 #' @return A character vector.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' reading_text(pct = c(10, 50, 90), low = "calm", high = "tense")
+#' }
 reading_text <- function(pct, low, high) {
   ifelse(pct < 30,
     sprintf("People who score like you usually describe themselves as %s.", low),
@@ -63,6 +68,15 @@ reading_text <- function(pct, low, high) {
 #'
 #' @return A data frame.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' q <- ipip50()
+#' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
+#' res <- cat_results(s = s)
+#' report_data(res = res, bank = q$bank)
+#' }
 report_data <- function(res, bank) {
   info <- trait_info()
   t <- info[match(res$scale, info$scale), ]

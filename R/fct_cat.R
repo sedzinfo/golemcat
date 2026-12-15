@@ -70,6 +70,17 @@ cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
 #'
 #' @return The session, with the first item of the scale selected.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' q <- ipip50()
+#' s <- cat_start(bank = q$bank, scales = c("Openness", "Extraversion"))
+#' # move the session on to the second scale
+#' s <- cat_start_scale(s = s, idx = 2L)
+#' s$scales[s$idx]
+#' s$current_item
+#' s$progress$status
+#' }
 cat_start_scale <- function(s, idx) {
   d <- s$bank[s$bank$scale == s$scales[idx], ]
   s$idx <- idx

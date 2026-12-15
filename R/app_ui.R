@@ -66,6 +66,13 @@ app_ui <- function(request, analytics = FALSE, keep_alive = TRUE) {
 #' @return A \code{head} tag.
 #' @import shiny
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' # the head of the page, without the analytics scripts
+#' add_external_resources(analytics = FALSE, keep_alive = TRUE)
+#' shiny::fluidPage(add_external_resources(analytics = TRUE, keep_alive = FALSE))
+#' }
 add_external_resources <- function(analytics = FALSE, keep_alive = TRUE) {
   addResourcePath("www", app_sys("app/www"))
   tags$head(

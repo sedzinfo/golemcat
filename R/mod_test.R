@@ -103,6 +103,12 @@ mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
 #'
 #' @return A UI tag.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' ns <- shiny::NS(namespace = "test")
+#' test_intro(ns = ns, n_items = 50, n_scales = 5)
+#' }
 test_intro <- function(ns, n_items, n_scales) {
   div(
     class = "card shadow-sm",
@@ -145,6 +151,13 @@ test_intro <- function(ns, n_items, n_scales) {
 #'
 #' @return A UI tag.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' q <- ipip50()
+#' s <- cat_start(bank = q$bank, scales = "Openness")
+#' test_question(ns = shiny::NS(namespace = "test"), s = s, likert = q$likert)
+#' }
 test_question <- function(ns, s, likert) {
   item <- cat_item(s)
   n_scales <- length(s$scales)
@@ -191,6 +204,15 @@ test_question <- function(ns, s, likert) {
 #'
 #' @return A UI tag.
 #' @noRd
+#'
+#' @examples
+#' \dontrun{
+#' q <- ipip50()
+#' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
+#' res <- cat_results(s = s)
+#' test_results(ns = shiny::NS(namespace = "test"), res = res, n_items = nrow(q$bank))
+#' }
 test_results <- function(ns, res, n_items) {
   info <- trait_info()
   rows <- lapply(seq_len(nrow(res)), function(i) {
