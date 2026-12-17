@@ -12,24 +12,27 @@ validate_item_bank_against_mirt(
 )
 }
 \arguments{
-\item{bank_scale}{The rows of one scale of an item bank read with
-\code{\link{read_item_bank}}.}
+\item{bank_scale}{rows of one scale of an item bank read with
+\code{\link{read_item_bank}}}
 
-\item{mirt_model}{The \code{mirt} model fitted to that scale.}
+\item{mirt_model}{\code{mirt} model fitted to that scale}
 
-\item{thetas}{Ability values at which the probabilities are compared.}
+\item{thetas}{ability values at which the probabilities are compared}
 
-\item{tol}{Largest difference accepted.}
+\item{tol}{largest difference accepted}
 }
 \value{
-The largest difference, invisibly; a warning when it is above \code{tol}.
+the largest difference, invisibly; a warning when it is above \code{tol}
 }
 \description{
 Compares the response probabilities of the engine with those of the fitted
-\code{mirt} model, item by item, so that a sign or mapping mistake does not go
-unnoticed (a check on the first item alone passes either way, since \code{mirt}
-fixes \code{c = 0} there). Items are matched by name: \code{make.names()} of the
-question must be the item name in the model. Needs the \code{mirt} package.
+  \code{mirt} model, item by item.
+}
+\details{
+The check makes sure that a sign or mapping mistake does not go unnoticed (a
+  check on the first item alone passes either way, since \code{mirt} fixes \code{c = 0}
+  there). Items are matched by name: \code{make.names()} of the question must be the item
+  name in the model. Needs the \code{mirt} package.
 }
 \examples{
 \dontrun{
@@ -42,7 +45,7 @@ validate_item_bank_against_mirt(
 }
 \seealso{
 Other item bank:
-\code{\link[=ipip50]{ipip50()}},
+\code{\link[=get_ipip50]{get_ipip50()}},
 \code{\link[=read_item_bank]{read_item_bank()}},
 \code{\link[=read_likert]{read_likert()}}
 }

@@ -2,19 +2,22 @@
 % Please edit documentation in R/utils_analytics.R
 \name{analytics_resources}
 \alias{analytics_resources}
-\title{Google Analytics for the public deployment}
+\title{Add Google Analytics for the public deployment}
 \usage{
 analytics_resources()
 }
 \value{
-A \code{tagList} for the head of the page.
+\code{tagList} for the head of the page
 }
 \description{
 Loads the cookie banner shared with the sites of sedzinfo.github.io, which
-loads Google Analytics only after the visitor accepts (and has the navy of
-those sites), and the script shared by the apps that reports each tab the
-visitor opens as a page view, and the PDF report as a download
-(\code{https://sedzinfo.github.io/shiny/analytics.js}).
+  loads Google Analytics only after the visitor accepts, and the script shared by the
+  apps that reports each tab the visitor opens as a page view, and the PDF report as a
+  download.
+}
+\details{
+The banner has the navy of those sites; the script is
+  \code{https://sedzinfo.github.io/shiny/analytics.js}.
 }
 \examples{
 golemcat:::analytics_resources()

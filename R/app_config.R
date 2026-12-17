@@ -1,50 +1,39 @@
 ##########################################################################################
-#
+# FILES OF THE APP
 ##########################################################################################
-#' Path to a file installed with the app
-#'
-#' \code{system.file()} for this package: finds the files of \code{inst/} (the
-#' \code{app/www} folder, \code{golem-config.yml}) whether the package is
-#' installed or loaded with \code{pkgload::load_all()}. The package name is
-#' written here, in DESCRIPTION and in \code{inst/golem-config.yml}; when
-#' renaming the package, change all three, or use
-#' \code{golem::set_golem_name()}.
-#'
-#' @param ... Character vectors, giving the subdirectory and file(s) inside
-#'   \code{inst/}. Without any, the root of the installed package.
-#'
-#' @return The full path, or \code{""} if the file does not exist.
-#'
+#' @title Find a file installed with the app
+#' @description Finds the files of \code{inst/} (the \code{app/www} folder,
+#'   \code{golem-config.yml}), as \code{system.file()} does for this package, whether the
+#'   package is installed or loaded with \code{pkgload::load_all()}.
+#' @details The package name is written here, in DESCRIPTION and in
+#'   \code{inst/golem-config.yml}; when renaming the package, change all three, or use
+#'   \code{golem::set_golem_name()}.
+#' @param ... character vectors, giving the subdirectory and file(s) inside \code{inst/};
+#'   without any, the root of the installed package
+#' @return full path, or \code{""} if the file does not exist
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
 #' app_sys("app/www")
 #' app_sys("golem-config.yml")
 #' }
 app_sys <- function(...) {
-  system.file(..., package = "golemcat")
+  return(system.file(..., package = "golemcat"))
 }
 ##########################################################################################
-#
+# CONFIGURATION
 ##########################################################################################
-#' Read a value of the app configuration
-#'
-#' Reads \code{inst/golem-config.yml}, the golem settings of the app (its name,
-#' version, whether it runs in production), for the active configuration.
-#'
-#' @param value Name of the value to read.
-#' @param config Configuration to read: the environment variable
-#'   \code{GOLEM_CONFIG_ACTIVE}, or else \code{R_CONFIG_ACTIVE}, or else
-#'   \code{"default"}.
-#' @param use_parent Logical. Look for the file in the parent directories too.
-#' @param file Path of the configuration file: the environment variable
-#'   \code{GOLEM_CONFIG_PATH}, or else the file installed with the package.
-#'
-#' @return The value, as \code{config::get()} returns it.
-#'
+#' @title Read a value of the app configuration
+#' @description Reads a value of \code{inst/golem-config.yml}, the golem settings of the app
+#'   (its name, version, whether it runs in production), for the active configuration.
+#' @param value name of the value to read
+#' @param config configuration to read: the environment variable
+#'   \code{GOLEM_CONFIG_ACTIVE}, or else \code{R_CONFIG_ACTIVE}, or else \code{"default"}
+#' @param use_parent logical, look for the file in the parent directories too
+#' @param file path of the configuration file: the environment variable
+#'   \code{GOLEM_CONFIG_PATH}, or else the file installed with the package
+#' @return the value, as \code{config::get()} returns it
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
 #' get_golem_config(value = "golem_name")
@@ -70,10 +59,11 @@ get_golem_config <- function(
     )
   )
 ) {
-  config::get(
+  result <- config::get(
     value = value,
     config = config,
     file = file,
     use_parent = use_parent
   )
+  return(result)
 }

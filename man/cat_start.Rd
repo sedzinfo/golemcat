@@ -7,34 +7,36 @@
 cat_start(bank, scales = unique(bank$scale), se_threshold = 0.45)
 }
 \arguments{
-\item{bank}{An item bank read with \code{\link{read_item_bank}}.}
+\item{bank}{item bank read with \code{\link{read_item_bank}}}
 
-\item{scales}{The scales to test, in order.}
+\item{scales}{scales to test, in order}
 
-\item{se_threshold}{Standardized standard error at which a scale stops.}
+\item{se_threshold}{standardized standard error at which a scale stops}
 }
 \value{
-A CAT session: a list to pass to \code{\link{cat_answer}},
-  \code{\link{cat_item}} and \code{\link{cat_results}}. Its \code{stage} is
-  \code{"testing"} until the last scale stops, then \code{"done"}; \code{progress}
-  has one row per scale and \code{log} one row per answer.
+CAT session, a list to pass to \code{\link{cat_answer}}, \code{\link{cat_item}}
+  and \code{\link{cat_results}}: its \code{stage} is \code{"testing"} until the last
+  scale stops, then \code{"done"}; \code{progress} has one row per scale and \code{log}
+  one row per answer
 }
 \description{
-Starts a computerized adaptive test (CAT) over the chosen scales of an item bank,
-one scale at a time, in the order given. Within a scale, each next item is the most
-informative one left (\code{\link{next_item_rsm}}); after each answer the ability is
-estimated again by EAP (\code{\link{eap_est_rsm}}), with the normal prior of the
-scale, over a grid of \eqn{\pm 6} prior standard deviations. A scale stops when the
-standard error, divided by the prior standard deviation, is at most
-\code{se_threshold}, or when its items run out; the test then moves to the next scale.
+Starts a computerized adaptive test (CAT) over the chosen scales of an item
+  bank, one scale at a time, in the order given.
 }
 \details{
-Abilities and standard errors are reported standardized per scale (divided by the
-prior standard deviation), so the same threshold is the same target in every scale:
-a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
+Within a scale, each next item is the most informative one left
+  (\code{\link{compute_next_item_rsm}}); after each answer the ability is estimated again
+  by EAP (\code{\link{compute_eap_rsm}}), with the normal prior of the scale, over a grid
+  of \eqn{\pm 6} prior standard deviations. A scale stops when the standard error,
+  divided by the prior standard deviation, is at most \code{se_threshold}, or when its
+  items run out; the test then moves to the next scale.
+
+  Abilities and standard errors are reported standardized per scale (divided by the
+  prior standard deviation), so the same threshold is the same target in every scale:
+  a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
 }
 \examples{
-q <- ipip50()
+q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
 cat_results(s = s)

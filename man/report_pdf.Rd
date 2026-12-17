@@ -2,33 +2,36 @@
 % Please edit documentation in R/fct_report.R
 \name{report_pdf}
 \alias{report_pdf}
-\title{The PDF report of a test}
+\title{Write the PDF report of a test}
 \usage{
-report_pdf(res, file, bank = ipip50()$bank, date = Sys.Date())
+report_pdf(res, file, bank = get_ipip50()$bank, date = Sys.Date())
 }
 \arguments{
-\item{res}{The results, from \code{\link{cat_results}}.}
+\item{res}{results, from \code{\link{cat_results}}}
 
-\item{file}{Path of the PDF to write.}
+\item{file}{path of the PDF to write}
 
-\item{bank}{The item bank, from \code{\link{read_item_bank}}; it gives the spread
-(prior standard deviation) of each trait.}
+\item{bank}{item bank, from \code{\link{read_item_bank}}, which gives the spread (prior
+standard deviation) of each trait}
 
-\item{date}{The date printed on the report.}
+\item{date}{date printed on the report}
 }
 \value{
-\code{file}, invisibly.
+\code{file}, invisibly
 }
 \description{
-Writes the profile of a finished CAT session as a PDF: the five traits at a glance,
-a page on each trait, and how the scores are calculated, with the numbers of the
-session. It needs the 'typst' command line (see \code{\link{typst_command}}).
+Writes the profile of a finished CAT session as a PDF: the five traits at a
+  glance, a page on each trait, and how the scores are calculated, with the numbers of
+  the session.
+}
+\details{
+It needs the 'typst' command line (see \code{\link{get_typst_command}}).
 }
 \examples{
-\dontrun{
-q <- ipip50()
+\dontshow{if (!is.null(golemcat:::get_typst_command())) withAutoprint(\{ # examplesIf}
+q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = unique(q$bank$scale))
-while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(1:5, 1))
-report_pdf(res = cat_results(s = s), file = "profile.pdf", bank = q$bank)
-}
+while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(x = 1:5, size = 1))
+report_pdf(res = cat_results(s = s), file = tempfile(fileext = ".pdf"), bank = q$bank)
+\dontshow{\}) # examplesIf}
 }

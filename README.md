@@ -109,7 +109,7 @@ The engine and the session logic are also functions, for scripts and simulations
 
 ```r
 library(golemcat)
-q <- ipip50()
+q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.40)
 while (s$stage == "testing") {
   cat(cat_item(s = s)$question, "\n")

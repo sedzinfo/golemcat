@@ -2,23 +2,22 @@
 % Please edit documentation in R/fct_cat.R
 \name{cat_item}
 \alias{cat_item}
-\title{The item to show now}
+\title{Get the item to show now}
 \usage{
 cat_item(s)
 }
 \arguments{
-\item{s}{A CAT session.}
+\item{s}{CAT session}
 }
 \value{
-A list with the \code{scale}, the \code{stem} (\code{NA} when the bank has
-  none) and the \code{question} of the current item, or \code{NULL} when the test is
-  done.
+list with the \code{scale}, the \code{stem} (\code{NA} when the bank has none) and
+  the \code{question} of the current item, or \code{NULL} when the test is done
 }
 \description{
-The item to show now
+Gives the scale, the stem and the question of the current item.
 }
 \examples{
-s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+s <- cat_start(bank = get_ipip50()$bank, scales = "Openness")
 cat_item(s = s)
 }
 \seealso{

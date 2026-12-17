@@ -16,17 +16,17 @@ run_app(
 )
 }
 \arguments{
-\item{se_threshold}{Standardized standard error at which a trait stops in the Take
-the test tab. The default 0.40 aims at a reliability of about .84 per trait and
-uses about 43 of the 50 statements; 0.45 uses about 36.}
+\item{se_threshold}{standardized standard error at which a trait stops in the Take the
+test tab: the default 0.40 aims at a reliability of about .84 per trait and uses about
+43 of the 50 statements; 0.45 uses about 36}
 
-\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner shared with
-the sites of sedzinfo.github.io, which loads it only after the visitor accepts. Meant for the
-public deployment (see \code{app.R}); off by default, so that running the app yourself sends
-nothing.}
+\item{analytics}{\code{TRUE} to add Google Analytics, through the cookie banner shared
+with the sites of sedzinfo.github.io, which loads it only after the visitor accepts;
+meant for the public deployment (see \code{app.R}), off by default, so that running
+the app yourself sends nothing}
 
-\item{keep_alive}{\code{TRUE} to ping the server every 15 seconds while the page is
-open, so that proxies do not close idle connections.}
+\item{keep_alive}{\code{TRUE} to ping the server every 15 seconds while the page is open,
+so that proxies do not close idle connections}
 
 \item{onStart}{A function that will be called before the app is actually run.
 This is only needed for \code{shinyAppObj}, since in the \code{shinyAppDir}
@@ -48,14 +48,18 @@ request to determine whether the \code{ui} should be used to handle the
 request. Note that the entire request path must match the regular
 expression in order for the match to be considered successful.}
 
-\item{...}{Arguments passed on to \code{golem_opts}; see \code{?golem::get_golem_options}.}
+\item{...}{arguments passed on to \code{golem_opts}; see
+\code{?golem::get_golem_options}}
 }
 \value{
-A \code{shiny.appobj}: printed, it starts the app.
+\code{shiny.appobj}, which starts the app when printed
 }
 \description{
-Starts the app, an adaptive (CAT) test of the Big Five personality traits with the
-50 statements of the IPIP Big-Five Factor Markers. It has two tabs:
+Starts the app, an adaptive (CAT) test of the Big Five personality traits
+  with the 50 statements of the IPIP Big-Five Factor Markers.
+}
+\details{
+The app has two tabs:
 \describe{
   \item{Take the test}{The questionnaire as a respondent sees it: one statement at a
     time, and at the end a profile of the five traits, each as a percentile of the
@@ -66,8 +70,8 @@ The workings of an adaptive test, step by step and under six IRT models, are in 
 tab of golemirt (\url{https://sedzinfo-golemirt.share.connect.posit.cloud/}).
 }
 \examples{
-\dontrun{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 run_app()
 run_app(se_threshold = 0.45, options = list(port = 8080))
-}
+\dontshow{\}) # examplesIf}
 }

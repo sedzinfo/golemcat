@@ -3,33 +3,30 @@
 # functions on a list, so the two tabs of the app share them and they can be tested
 # without shiny.
 ##########################################################################################
-#' Start an adaptive test
+#' @title Start an adaptive test
+#' @description Starts a computerized adaptive test (CAT) over the chosen scales of an item
+#'   bank, one scale at a time, in the order given.
+#' @details Within a scale, each next item is the most informative one left
+#'   (\code{\link{compute_next_item_rsm}}); after each answer the ability is estimated again
+#'   by EAP (\code{\link{compute_eap_rsm}}), with the normal prior of the scale, over a grid
+#'   of \eqn{\pm 6} prior standard deviations. A scale stops when the standard error,
+#'   divided by the prior standard deviation, is at most \code{se_threshold}, or when its
+#'   items run out; the test then moves to the next scale.
 #'
-#' Starts a computerized adaptive test (CAT) over the chosen scales of an item bank,
-#' one scale at a time, in the order given. Within a scale, each next item is the most
-#' informative one left (\code{\link{next_item_rsm}}); after each answer the ability is
-#' estimated again by EAP (\code{\link{eap_est_rsm}}), with the normal prior of the
-#' scale, over a grid of \eqn{\pm 6} prior standard deviations. A scale stops when the
-#' standard error, divided by the prior standard deviation, is at most
-#' \code{se_threshold}, or when its items run out; the test then moves to the next scale.
-#'
-#' Abilities and standard errors are reported standardized per scale (divided by the
-#' prior standard deviation), so the same threshold is the same target in every scale:
-#' a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
-#'
-#' @param bank An item bank read with \code{\link{read_item_bank}}.
-#' @param scales The scales to test, in order.
-#' @param se_threshold Standardized standard error at which a scale stops.
-#'
-#' @return A CAT session: a list to pass to \code{\link{cat_answer}},
-#'   \code{\link{cat_item}} and \code{\link{cat_results}}. Its \code{stage} is
-#'   \code{"testing"} until the last scale stops, then \code{"done"}; \code{progress}
-#'   has one row per scale and \code{log} one row per answer.
+#'   Abilities and standard errors are reported standardized per scale (divided by the
+#'   prior standard deviation), so the same threshold is the same target in every scale:
+#'   a threshold \code{se} aims at a reliability of about \eqn{1 - se^2}.
+#' @param bank item bank read with \code{\link{read_item_bank}}
+#' @param scales scales to test, in order
+#' @param se_threshold standardized standard error at which a scale stops
+#' @return CAT session, a list to pass to \code{\link{cat_answer}}, \code{\link{cat_item}}
+#'   and \code{\link{cat_results}}: its \code{stage} is \code{"testing"} until the last
+#'   scale stops, then \code{"done"}; \code{progress} has one row per scale and \code{log}
+#'   one row per answer
 #' @family CAT session
 #' @export
-#'
 #' @examples
-#' q <- ipip50()
+#' q <- get_ipip50()
 #' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
 #' cat_results(s = s)
@@ -58,22 +55,21 @@ cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
       answer = integer(0), theta = numeric(0), se = numeric(0), stringsAsFactors = FALSE
     )
   )
-  cat_start_scale(s, 1L)
+  result <- cat_start_scale(s = s, idx = 1L)
+  return(result)
 }
 ##########################################################################################
-#
+# START ONE SCALE
 ##########################################################################################
-#' Start one scale of a CAT session
-#'
-#' @param s A CAT session.
-#' @param idx Index of the scale in \code{s$scales}.
-#'
-#' @return The session, with the first item of the scale selected.
+#' @title Start one scale of a CAT session
+#' @description Selects the first item of a scale and marks the scale as in progress.
+#' @param s CAT session
+#' @param idx index of the scale in \code{s$scales}
+#' @return the session, with the first item of the scale selected
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
-#' q <- ipip50()
+#' q <- get_ipip50()
 #' s <- cat_start(bank = q$bank, scales = c("Openness", "Extraversion"))
 #' # move the session on to the second scale
 #' s <- cat_start_scale(s = s, idx = 2L)
@@ -91,52 +87,46 @@ cat_start_scale <- function(s, idx) {
   s$responses <- integer(0)
   s$theta <- s$prior[1]
   s$se <- NA_real_
-  s$current_item <- next_item_rsm(theta = s$theta, bank = s$scale_matrix, out = integer(0))$item
+  s$current_item <- compute_next_item_rsm(theta = s$theta, bank = s$scale_matrix, out = integer(0))$item
   s$progress$status[idx] <- "in progress"
-  s
+  return(s)
 }
 ##########################################################################################
-#
+# CURRENT ITEM
 ##########################################################################################
-#' The item to show now
-#'
-#' @param s A CAT session.
-#'
-#' @return A list with the \code{scale}, the \code{stem} (\code{NA} when the bank has
-#'   none) and the \code{question} of the current item, or \code{NULL} when the test is
-#'   done.
+#' @title Get the item to show now
+#' @description Gives the scale, the stem and the question of the current item.
+#' @param s CAT session
+#' @return list with the \code{scale}, the \code{stem} (\code{NA} when the bank has none) and
+#'   the \code{question} of the current item, or \code{NULL} when the test is done
 #' @family CAT session
 #' @export
-#'
 #' @examples
-#' s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+#' s <- cat_start(bank = get_ipip50()$bank, scales = "Openness")
 #' cat_item(s = s)
 cat_item <- function(s) {
   if (s$stage != "testing") {
     return(NULL)
   }
   row <- s$scale_meta[s$current_item, ]
-  list(scale = row$scale, stem = row$stem, question = row$question)
+  result <- list(scale = row$scale, stem = row$stem, question = row$question)
+  return(result)
 }
 ##########################################################################################
-#
+# ANSWER
 ##########################################################################################
-#' Answer the current item
-#'
-#' Scores the answer (category \code{answer - 1}, or \code{5 - answer} on a reversed
-#' item), estimates the ability and its standard error again, and either selects the
-#' next item of the scale or, when the scale stops, moves to the next scale or ends the
-#' test.
-#'
-#' @param s A CAT session.
-#' @param answer The answer, 1 to 5, as shown to the person (before any reversal).
-#'
-#' @return The updated session.
+#' @title Answer the current item
+#' @description Scores the answer (category \code{answer - 1}, or \code{5 - answer} on a
+#'   reversed item), estimates the ability and its standard error again, and either selects
+#'   the next item of the scale or, when the scale stops, moves to the next scale or ends
+#'   the test.
+#' @param s CAT session
+#' @param answer answer, 1 to 5, as shown to the person (before any reversal)
+#' @return the updated session
 #' @family CAT session
 #' @export
-#'
 #' @examples
-#' s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+#' s <- cat_start(bank = get_ipip50()$bank, scales = "Openness")
 #' s <- cat_answer(s = s, answer = 5)
 #' s$progress
 cat_answer <- function(s, answer) {
@@ -153,8 +143,8 @@ cat_answer <- function(s, answer) {
   mat_admin <- s$scale_matrix[s$administered, , drop = FALSE]
   # grid of +/- 6 prior sd: the default -4..4 truncates the posterior on scales with sd > 2
   lim <- s$prior[1] + c(-6, 6) * s$prior[2]
-  theta <- eap_est_rsm(mat_admin, s$responses, priorPar = s$prior, lower = lim[1], upper = lim[2], nqp = 61)
-  se <- eap_se_rsm(theta, mat_admin, s$responses, priorPar = s$prior, lower = lim[1], upper = lim[2], nqp = 61)
+  theta <- compute_eap_rsm(bank = mat_admin, x = s$responses, priorPar = s$prior, lower = lim[1], upper = lim[2], nqp = 61)
+  se <- compute_eap_se_rsm(theta = theta, bank = mat_admin, x = s$responses, priorPar = s$prior, lower = lim[1], upper = lim[2], nqp = 61)
   s$theta <- theta
   s$se <- se
   theta_z <- (theta - s$prior[1]) / s$prior[2]
@@ -178,39 +168,38 @@ cat_answer <- function(s, answer) {
   if (se_z <= s$se_threshold || n_admin >= nrow(s$scale_matrix)) {
     s$progress$status[idx] <- "completed"
     if (idx < length(s$scales)) {
-      s <- cat_start_scale(s, idx + 1L)
+      s <- cat_start_scale(s = s, idx = idx + 1L)
     } else {
       s$stage <- "done"
     }
   } else {
-    s$current_item <- next_item_rsm(theta, s$scale_matrix, out = s$administered)$item
+    s$current_item <- compute_next_item_rsm(theta = theta, bank = s$scale_matrix, out = s$administered)$item
   }
-  s
+  return(s)
 }
 ##########################################################################################
-#
+# RESULTS
 ##########################################################################################
-#' Results of a CAT session
-#'
-#' The standardized ability of each scale, its standard error, and the percentile: the
-#' share of the population of the calibration sample expected below that ability,
-#' assuming a normal distribution (\code{pnorm} of the standardized ability).
-#'
-#' @param s A CAT session.
-#'
-#' @return A data frame, one row per scale: \code{scale}, \code{theta} and \code{se}
+#' @title Compute the results of a CAT session
+#' @description Computes the standardized ability of each scale, its standard error and its
+#'   percentile.
+#' @details The percentile is the share of the population of the calibration sample
+#'   expected below that ability, assuming a normal distribution: \eqn{100 \, \Phi(\theta)}
+#'   of the standardized ability \eqn{\theta}.
+#' @param s CAT session
+#' @return data frame, one row per scale: \code{scale}, \code{theta} and \code{se}
 #'   (standardized), \code{percentile} (0 to 100), \code{answered}, \code{total} and
-#'   \code{status}.
+#'   \code{status}
+#' @importFrom stats pnorm
 #' @family CAT session
 #' @export
-#'
 #' @examples
-#' s <- cat_start(bank = ipip50()$bank, scales = c("Openness", "Neuroticism"))
+#' s <- cat_start(bank = get_ipip50()$bank, scales = c("Openness", "Neuroticism"))
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 #' cat_results(s = s)
 cat_results <- function(s) {
   p <- s$progress
-  data.frame(
+  result <- data.frame(
     scale = p$scale,
     theta = p$theta,
     se = p$se,
@@ -220,4 +209,5 @@ cat_results <- function(s) {
     status = p$status,
     stringsAsFactors = FALSE
   )
+  return(result)
 }

@@ -1,4 +1,4 @@
-q <- ipip50()
+q <- get_ipip50()
 
 test_that("a session gives items of one trait at a time and ends after the last trait", {
   s <- cat_start(q$bank, c("Openness", "Neuroticism"), se_threshold = 0.45)
@@ -21,9 +21,9 @@ test_that("each estimate is the EAP of the answers so far, with the trait's prio
   # reversed items are scored 5 - answer, the others answer - 1
   xs <- ifelse(d$reverse[s$administered], 5 - answers, answers - 1)
   sd <- d$prior_sd[1]
-  theta <- eap_est_rsm(mat, xs, priorPar = c(0, sd), lower = -6 * sd, upper = 6 * sd, nqp = 61)
+  theta <- compute_eap_rsm(mat, xs, priorPar = c(0, sd), lower = -6 * sd, upper = 6 * sd, nqp = 61)
   expect_equal(s$progress$theta, theta / sd)
-  se <- eap_se_rsm(theta, mat, xs, priorPar = c(0, sd), lower = -6 * sd, upper = 6 * sd, nqp = 61)
+  se <- compute_eap_se_rsm(theta, mat, xs, priorPar = c(0, sd), lower = -6 * sd, upper = 6 * sd, nqp = 61)
   expect_equal(s$progress$se, se / sd)
   expect_equal(nrow(s$log), 4)
 })

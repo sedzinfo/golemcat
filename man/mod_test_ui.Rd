@@ -2,23 +2,22 @@
 % Please edit documentation in R/mod_test.R
 \name{mod_test_ui}
 \alias{mod_test_ui}
-\title{Take the test tab - UI}
+\title{Build the Take the test tab}
 \usage{
 mod_test_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id, a string}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-The questionnaire as the person taking it sees it: an introduction, one statement
-at a time with a progress bar, and at the end a profile of the five traits.
+Builds the questionnaire as the person taking it sees it: an introduction,
+  one statement at a time with a progress bar, and at the end a profile of the five
+  traits.
 }
 \examples{
-\dontrun{
-shiny::fluidPage(mod_test_ui(id = "test"))
-}
+shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
 }
 \keyword{internal}

@@ -53,7 +53,7 @@ reference:
   - title: "Questionnaire"
     desc: "The IPIP-50 item bank and answer options, and reading and checking item banks fitted with mirt"
     contents:
-      - ipip50
+      - get_ipip50
       - read_item_bank
       - read_likert
       - validate_item_bank_against_mirt
@@ -74,13 +74,13 @@ reference:
   - title: "Rating scale model engine"
     desc: "Response probabilities, information, item selection, likelihood and EAP, the same as catR"
     contents:
-      - Pi_rsm
-      - Ii_rsm
-      - next_item_rsm
-      - likelihood_rsm
-      - eap_est_rsm
-      - eap_se_rsm
-      - density_function
+      - compute_pi_rsm
+      - compute_ii_rsm
+      - compute_next_item_rsm
+      - compute_likelihood_rsm
+      - compute_eap_rsm
+      - compute_eap_se_rsm
+      - compute_normal_density
       - integrate_cat
 
   - title: "UI"

@@ -2,28 +2,33 @@
 % Please edit documentation in R/mod_test.R
 \name{mod_test_server}
 \alias{mod_test_server}
-\title{Take the test tab - server}
+\title{Run the Take the test tab}
 \usage{
 mod_test_server(id, questionnaire, se_threshold = 0.4)
 }
 \arguments{
-\item{id}{Character. Module namespace id, the same as in \code{\link{mod_test_ui}}.}
+\item{id}{module namespace id, the same as in \code{\link{mod_test_ui}}}
 
-\item{questionnaire}{The questionnaire, as returned by \code{\link{ipip50}}.}
+\item{questionnaire}{questionnaire, as returned by \code{\link{get_ipip50}}}
 
-\item{se_threshold}{Standardized standard error at which a trait stops.}
+\item{se_threshold}{standardized standard error at which a trait stops}
 }
 \value{
-None. Called for its side effect of registering the module server.
+none; called for its side effect of registering the module server
 }
 \description{
-Runs a CAT session (\code{\link{cat_start}}) over every trait of the questionnaire,
-in order, and shows the results (\code{\link{cat_results}}) when it ends.
+Runs a CAT session (\code{\link{cat_start}}) over every trait of the
+  questionnaire, in order, and shows the results (\code{\link{cat_results}}) when it
+  ends.
 }
 \examples{
-\dontrun{
-# inside app_server():
-mod_test_server(id = "test", questionnaire = ipip50(), se_threshold = 0.40)
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# the module on a page of its own, without the styles of the app
+ui <- shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
+server <- function(input, output, session) {
+  golemcat:::mod_test_server(id = "test", questionnaire = get_ipip50(), se_threshold = 0.40)
 }
+shiny::shinyApp(ui = ui, server = server)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

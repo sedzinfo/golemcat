@@ -2,25 +2,29 @@
 % Please edit documentation in R/fct_cat.R
 \name{cat_results}
 \alias{cat_results}
-\title{Results of a CAT session}
+\title{Compute the results of a CAT session}
 \usage{
 cat_results(s)
 }
 \arguments{
-\item{s}{A CAT session.}
+\item{s}{CAT session}
 }
 \value{
-A data frame, one row per scale: \code{scale}, \code{theta} and \code{se}
+data frame, one row per scale: \code{scale}, \code{theta} and \code{se}
   (standardized), \code{percentile} (0 to 100), \code{answered}, \code{total} and
-  \code{status}.
+  \code{status}
 }
 \description{
-The standardized ability of each scale, its standard error, and the percentile: the
-share of the population of the calibration sample expected below that ability,
-assuming a normal distribution (\code{pnorm} of the standardized ability).
+Computes the standardized ability of each scale, its standard error and its
+  percentile.
+}
+\details{
+The percentile is the share of the population of the calibration sample
+  expected below that ability, assuming a normal distribution: \eqn{100 \, \Phi(\theta)}
+  of the standardized ability \eqn{\theta}.
 }
 \examples{
-s <- cat_start(bank = ipip50()$bank, scales = c("Openness", "Neuroticism"))
+s <- cat_start(bank = get_ipip50()$bank, scales = c("Openness", "Neuroticism"))
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 cat_results(s = s)
 }

@@ -7,24 +7,26 @@
 read_likert(likert_csv)
 }
 \arguments{
-\item{likert_csv}{Path to the csv file, saved as UTF-8.}
+\item{likert_csv}{path to the csv file, saved as UTF-8}
 }
 \value{
-A data frame with the columns \code{value} and \code{label}, ordered by value.
+data frame with the columns \code{value} and \code{label}, ordered by value
 }
 \description{
-Reads the answer options of a questionnaire: a csv with the columns \code{value}
-(1 to 5) and \code{label}, from the lowest to the highest agreement. The answer
-\code{v} is scored as category \code{v - 1} of the rating scale model
-(\code{5 - v} on reversed items), so with the 4 thresholds \code{b1} to \code{b4}
-there must be exactly the values 1 to 5.
+Reads the answer options of a questionnaire: a csv with the columns
+  \code{value} (1 to 5) and \code{label}, from the lowest to the highest agreement.
+}
+\details{
+The answer \code{v} is scored as category \code{v - 1} of the rating scale model
+  (\code{5 - v} on reversed items), so with the 4 thresholds \code{b1} to \code{b4}
+  there must be exactly the values 1 to 5.
 }
 \examples{
 read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
 }
 \seealso{
 Other item bank:
-\code{\link[=ipip50]{ipip50()}},
+\code{\link[=get_ipip50]{get_ipip50()}},
 \code{\link[=read_item_bank]{read_item_bank()}},
 \code{\link[=validate_item_bank_against_mirt]{validate_item_bank_against_mirt()}}
 }

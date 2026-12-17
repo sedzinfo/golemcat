@@ -2,16 +2,16 @@
 % Please edit documentation in R/utils_analytics.R
 \name{analytics_footer}
 \alias{analytics_footer}
-\title{Footer with the links of the cookie banner}
+\title{Build the footer with the links of the cookie banner}
 \usage{
 analytics_footer()
 }
 \value{
-A \code{div} for the bottom of the page.
+\code{div} for the bottom of the page
 }
 \description{
-"Cookie settings" opens the banner again, so that visitors can change
-their choice at any time, as the privacy note promises.
+Builds a footer whose "Cookie settings" link opens the banner again, so that
+  visitors can change their choice at any time, as the privacy note promises.
 }
 \examples{
 golemcat:::analytics_footer()

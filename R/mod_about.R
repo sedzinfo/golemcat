@@ -1,20 +1,15 @@
 ##########################################################################################
-#
+# ABOUT TAB
 ##########################################################################################
-#' About tab - UI
-#'
-#' A static page: what the app does, how the questionnaire was calibrated, the
-#' acknowledgments and references, and the license of the package. It has no inputs,
-#' so it has no module server.
-#'
-#' @param id Character. Module namespace id.
-#'
-#' @return A \code{tagList} of Shiny UI elements.
+#' @title Build the About tab
+#' @description Builds a static page: what the app does, how the questionnaire was
+#'   calibrated, the acknowledgments and references, and the license of the package.
+#' @details The page has no inputs, so it has no module server.
+#' @param id module namespace id, a string
+#' @return \code{tagList} of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' \dontrun{
-#' shiny::fluidPage(mod_about_ui(id = "about"))
-#' }
+#' shiny::fluidPage(golemcat:::mod_about_ui(id = "about"))
 mod_about_ui <- function(id) {
   ns <- NS(id)
   # .noWS: no space between a link and the punctuation after it
@@ -26,7 +21,7 @@ mod_about_ui <- function(id) {
     "Magis, D., & Barrada, J. R. (2017). Computerized adaptive testing with R: Recent updates of the package catR. Journal of Statistical Software, Code Snippets, 76(1), 1-19.",
     "van der Linden, W. J., & Glas, C. A. W. (Eds.) (2010). Elements of Adaptive Testing. Springer."
   )
-  div(
+  result <- div(
     id = ns("page"),
     class = "container py-4",
     style = "max-width: 860px;",
@@ -41,7 +36,7 @@ mod_about_ui <- function(id) {
     p(
       "To see what happens behind the test, the estimate and its standard error after every",
       " answer, under the rating scale model and five other IRT models, open the ",
-      strong("CAT"), " tab of ", link("https://sedzinfo-golemirt.share.connect.posit.cloud/", "golemirt"),
+      strong("CAT"), " tab of ", link(href = "https://sedzinfo-golemirt.share.connect.posit.cloud/", text = "golemirt"),
       ", an app for learning item response theory."
     ),
     h3("How it works", class = "mt-4"),
@@ -55,33 +50,34 @@ mod_about_ui <- function(id) {
     h3("Acknowledgments", class = "mt-4"),
     p(
       "The 50 statements are the Big-Five Factor Markers of the ",
-      link("https://ipip.ori.org/", "International Personality Item Pool"),
+      link(href = "https://ipip.ori.org/", text = "International Personality Item Pool"),
       " (IPIP; Goldberg, 1992), which are in the public domain. Thanks to Lewis R. Goldberg and",
       " the IPIP for making them free for everyone to use."
     ),
     p(
       "The statements were calibrated on the answers of about 20,000 people to the Big Five test",
-      " of the ", link("https://openpsychometrics.org/", "Open-Source Psychometrics Project"),
+      " of the ", link(href = "https://openpsychometrics.org/", text = "Open-Source Psychometrics Project"),
       ", which publishes its anonymous data for research and teaching. The comparison group of",
       " the results is that sample: people who took the test online, not a representative sample",
       " of any population."
     ),
     p(
-      "The models were fitted with ", link("https://cran.r-project.org/package=mirt", "mirt"),
+      "The models were fitted with ", link(href = "https://cran.r-project.org/package=mirt", text = "mirt"),
       " (Chalmers, 2012), and the adaptive engine follows ",
-      link("https://cran.r-project.org/package=catR", "catR"), " (Magis & Barrada, 2017). The app",
-      " is built with ", link("https://shiny.posit.co/", "Shiny"), ", ",
-      link("https://thinkr-open.github.io/golem/", "golem"), " and ",
-      link("https://rstudio.github.io/bslib/", "bslib"), ". Thanks to their authors and to the R community."
+      link(href = "https://cran.r-project.org/package=catR", text = "catR"), " (Magis & Barrada, 2017). The app",
+      " is built with ", link(href = "https://shiny.posit.co/", text = "Shiny"), ", ",
+      link(href = "https://thinkr-open.github.io/golem/", text = "golem"), " and ",
+      link(href = "https://rstudio.github.io/bslib/", text = "bslib"), ". Thanks to their authors and to the R community."
     ),
     h3("References", class = "mt-4"),
     tags$ul(lapply(references, tags$li)),
     h3("License", class = "mt-4"),
     p(
       "golemcat is free software under the ",
-      link("https://www.gnu.org/licenses/gpl-3.0.html", "GNU General Public License v3"), ".",
+      link(href = "https://www.gnu.org/licenses/gpl-3.0.html", text = "GNU General Public License v3"), ".",
       " It is a teaching and research tool, not a clinical or diagnostic instrument."
     ),
     p("Author and maintainer: Dimitrios Zacharatos.", class = "text-body-secondary")
   )
+  return(result)
 }

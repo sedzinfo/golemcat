@@ -1,48 +1,45 @@
 ##########################################################################################
-#
+# TAKE THE TEST: UI
 ##########################################################################################
-#' Take the test tab - UI
-#'
-#' The questionnaire as the person taking it sees it: an introduction, one statement
-#' at a time with a progress bar, and at the end a profile of the five traits.
-#'
-#' @param id Character. Module namespace id.
-#'
-#' @return A \code{tagList} of Shiny UI elements.
+#' @title Build the Take the test tab
+#' @description Builds the questionnaire as the person taking it sees it: an introduction,
+#'   one statement at a time with a progress bar, and at the end a profile of the five
+#'   traits.
+#' @param id module namespace id, a string
+#' @return \code{tagList} of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' \dontrun{
-#' shiny::fluidPage(mod_test_ui(id = "test"))
-#' }
+#' shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
 mod_test_ui <- function(id) {
   ns <- NS(id)
-  div(
+  result <- div(
     class = "container py-4",
     style = "max-width: 760px;",
     uiOutput(ns("page"))
   )
+  return(result)
 }
 ##########################################################################################
-#
+# TAKE THE TEST: SERVER
 ##########################################################################################
-#' Take the test tab - server
-#'
-#' Runs a CAT session (\code{\link{cat_start}}) over every trait of the questionnaire,
-#' in order, and shows the results (\code{\link{cat_results}}) when it ends.
-#'
-#' @param id Character. Module namespace id, the same as in \code{\link{mod_test_ui}}.
-#' @param questionnaire The questionnaire, as returned by \code{\link{ipip50}}.
-#' @param se_threshold Standardized standard error at which a trait stops.
-#'
-#' @return None. Called for its side effect of registering the module server.
+#' @title Run the Take the test tab
+#' @description Runs a CAT session (\code{\link{cat_start}}) over every trait of the
+#'   questionnaire, in order, and shows the results (\code{\link{cat_results}}) when it
+#'   ends.
+#' @param id module namespace id, the same as in \code{\link{mod_test_ui}}
+#' @param questionnaire questionnaire, as returned by \code{\link{get_ipip50}}
+#' @param se_threshold standardized standard error at which a trait stops
+#' @return none; called for its side effect of registering the module server
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' mod_test_server(id = "test", questionnaire = ipip50(), se_threshold = 0.40)
+#' @examplesIf interactive()
+#' # the module on a page of its own, without the styles of the app
+#' ui <- shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
+#' server <- function(input, output, session) {
+#'   golemcat:::mod_test_server(id = "test", questionnaire = get_ipip50(), se_threshold = 0.40)
 #' }
+#' shiny::shinyApp(ui = ui, server = server)
 mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     ns <- session$ns
     bank <- questionnaire$bank
     likert <- questionnaire$likert
@@ -50,7 +47,7 @@ mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
     rv <- reactiveValues(s = NULL, stage = "intro")
 
     observeEvent(input$start, {
-      rv$s <- cat_start(bank, scales, se_threshold)
+      rv$s <- cat_start(bank = bank, scales = scales, se_threshold = se_threshold)
       rv$stage <- "testing"
     })
 
@@ -65,7 +62,7 @@ mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
         showNotification("Please choose an answer first.", type = "warning", duration = 3)
         return()
       }
-      rv$s <- cat_answer(rv$s, as.integer(input$response))
+      rv$s <- cat_answer(s = rv$s, answer = as.integer(input$response))
       if (rv$s$stage == "done") rv$stage <- "done"
     })
 
@@ -73,7 +70,7 @@ mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
       filename = function() sprintf("big-five-profile-%s.pdf", format(Sys.Date())),
       content = function(file) {
         tryCatch(
-          report_pdf(cat_results(rv$s), file, bank),
+          report_pdf(res = cat_results(s = rv$s), file = file, bank = bank),
           error = function(e) {
             showNotification(conditionMessage(e), type = "error", duration = 8)
             stop(e)
@@ -85,32 +82,32 @@ mod_test_server <- function(id, questionnaire, se_threshold = 0.40) {
 
     output$page <- renderUI({
       switch(rv$stage,
-        intro = test_intro(ns, nrow(bank), length(scales)),
-        testing = test_question(ns, rv$s, likert),
-        done = test_results(ns, cat_results(rv$s), nrow(bank))
+        intro = test_intro(ns = ns, n_items = nrow(bank), n_scales = length(scales)),
+        testing = test_question(ns = ns, s = rv$s, likert = likert),
+        done = test_results(ns = ns, res = cat_results(s = rv$s), n_items = nrow(bank))
       )
     })
   })
+  return(result)
 }
 ##########################################################################################
 # PAGES
 ##########################################################################################
-#' The introduction of the test
-#'
-#' @param ns The namespace function of the module.
-#' @param n_items Number of items in the bank.
-#' @param n_scales Number of traits.
-#'
-#' @return A UI tag.
+#' @title Build the introduction of the test
+#' @description Builds the first page of the test: what it measures, how to answer, how
+#'   long it takes and that nothing is stored.
+#' @param ns namespace function of the module
+#' @param n_items number of items in the bank
+#' @param n_scales number of traits
+#' @return UI tag
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
 #' ns <- shiny::NS(namespace = "test")
 #' test_intro(ns = ns, n_items = 50, n_scales = 5)
 #' }
 test_intro <- function(ns, n_items, n_scales) {
-  div(
+  result <- div(
     class = "card shadow-sm",
     div(
       class = "card-body p-4",
@@ -139,32 +136,32 @@ test_intro <- function(ns, n_items, n_scales) {
       actionButton(ns("start"), "Start the test", class = "btn-primary btn-lg mt-2")
     )
   )
+  return(result)
 }
 ##########################################################################################
-#
+# ONE STATEMENT
 ##########################################################################################
-#' One statement of the test
-#'
-#' @param ns The namespace function of the module.
-#' @param s The CAT session.
-#' @param likert The answer options.
-#'
-#' @return A UI tag.
+#' @title Build one statement of the test
+#' @description Builds the page of the current statement, with the progress of the test and
+#'   the answer options.
+#' @param ns namespace function of the module
+#' @param s CAT session
+#' @param likert answer options
+#' @return UI tag
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
-#' q <- ipip50()
+#' q <- get_ipip50()
 #' s <- cat_start(bank = q$bank, scales = "Openness")
 #' test_question(ns = shiny::NS(namespace = "test"), s = s, likert = q$likert)
 #' }
 test_question <- function(ns, s, likert) {
-  item <- cat_item(s)
+  item <- cat_item(s = s)
   n_scales <- length(s$scales)
   # progress: the traits already done, plus the share of the current trait's items given
   current <- s$progress[s$idx, ]
   done <- (s$idx - 1 + current$answered / current$total) / n_scales
-  tagList(
+  result <- tagList(
     div(
       class = "d-flex justify-content-between small text-body-secondary mb-1",
       span(sprintf("Part %d of %d", s$idx, n_scales)),
@@ -192,29 +189,29 @@ test_question <- function(ns, s, likert) {
       )
     )
   )
+  return(result)
 }
 ##########################################################################################
-#
+# RESULTS PAGE
 ##########################################################################################
-#' The results of the test
-#'
-#' @param ns The namespace function of the module.
-#' @param res The results, from \code{\link{cat_results}}.
-#' @param n_items Number of items in the bank.
-#'
-#' @return A UI tag.
+#' @title Build the results page of the test
+#' @description Builds the profile of the five traits, each as a percentile bar, with the
+#'   buttons to take the test again and to download the PDF report.
+#' @param ns namespace function of the module
+#' @param res results, from \code{\link{cat_results}}
+#' @param n_items number of items in the bank
+#' @return UI tag
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
-#' q <- ipip50()
+#' q <- get_ipip50()
 #' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
 #' res <- cat_results(s = s)
 #' test_results(ns = shiny::NS(namespace = "test"), res = res, n_items = nrow(q$bank))
 #' }
 test_results <- function(ns, res, n_items) {
-  info <- trait_info()
+  info <- generate_trait_info()
   rows <- lapply(seq_len(nrow(res)), function(i) {
     r <- res[i, ]
     t <- info[info$scale == r$scale, ]
@@ -240,10 +237,10 @@ test_results <- function(ns, res, n_items) {
           span(t$low), span(class = "text-end", t$high)
         )
       },
-      p(class = "small mt-1 mb-0", sprintf("Your score is %s.", percentile_text(r$percentile)))
+      p(class = "small mt-1 mb-0", sprintf("Your score is %s.", generate_percentile_text(p = r$percentile)))
     )
   })
-  div(
+  result <- div(
     class = "card shadow-sm",
     div(
       class = "card-body p-4",
@@ -271,4 +268,5 @@ test_results <- function(ns, res, n_items) {
       )
     )
   )
+  return(result)
 }

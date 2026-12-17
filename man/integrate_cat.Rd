@@ -2,20 +2,25 @@
 % Please edit documentation in R/fct_rsm.R
 \name{integrate_cat}
 \alias{integrate_cat}
-\title{Numerical integration by the trapezoidal rule}
+\title{Integrate by the trapezoidal rule}
 \usage{
 integrate_cat(x, y)
 }
 \arguments{
-\item{x}{Numeric vector of the points of integration, in increasing order.}
+\item{x}{numeric vector of the points of integration, in increasing order}
 
-\item{y}{Numeric vector of the values of the function at \code{x}.}
+\item{y}{numeric vector of the values of the function at \code{x}}
 }
 \value{
-The integral, a number.
+integral, a number
 }
 \description{
-Integrates \code{y = f(x)} over the points \code{x}, as \code{catR::integrate.catR()} does.
+Integrates \code{y = f(x)} over the points \code{x}, as
+  \code{catR::integrate.catR()} does.
+}
+\details{
+With the points \eqn{x_1 < \dots < x_n} and the values \eqn{y_i = f(x_i)},
+  \deqn{\int f(x) \, dx \approx \sum_{i=1}^{n-1} (x_{i+1} - x_i) \frac{y_i + y_{i+1}}{2}}
 }
 \examples{
 x <- seq(from = -3, to = 3, length = 33)
@@ -24,12 +29,12 @@ exp(3) - exp(-3) # the exact value
 }
 \seealso{
 Other rating scale model:
-\code{\link[=Ii_rsm]{Ii_rsm()}},
-\code{\link[=Pi_rsm]{Pi_rsm()}},
-\code{\link[=density_function]{density_function()}},
-\code{\link[=eap_est_rsm]{eap_est_rsm()}},
-\code{\link[=eap_se_rsm]{eap_se_rsm()}},
-\code{\link[=likelihood_rsm]{likelihood_rsm()}},
-\code{\link[=next_item_rsm]{next_item_rsm()}}
+\code{\link[=compute_eap_rsm]{compute_eap_rsm()}},
+\code{\link[=compute_eap_se_rsm]{compute_eap_se_rsm()}},
+\code{\link[=compute_ii_rsm]{compute_ii_rsm()}},
+\code{\link[=compute_likelihood_rsm]{compute_likelihood_rsm()}},
+\code{\link[=compute_next_item_rsm]{compute_next_item_rsm()}},
+\code{\link[=compute_normal_density]{compute_normal_density()}},
+\code{\link[=compute_pi_rsm]{compute_pi_rsm()}}
 }
 \concept{rating scale model}

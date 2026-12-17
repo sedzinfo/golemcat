@@ -1,5 +1,5 @@
-test_that("ipip50() has 50 items, 10 per trait, in OCEAN order, and 5 answer options", {
-  q <- ipip50()
+test_that("get_ipip50() has 50 items, 10 per trait, in OCEAN order, and 5 answer options", {
+  q <- get_ipip50()
   expect_equal(nrow(q$bank), 50)
   expect_equal(
     unique(q$bank$scale),

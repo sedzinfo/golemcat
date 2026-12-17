@@ -1,21 +1,19 @@
 ##########################################################################################
 # TRAITS
 ##########################################################################################
-#' What each Big Five trait means
-#'
-#' One line per trait for the results page: what a high and a low score usually mean.
-#'
-#' @return A data frame with the columns \code{scale}, \code{about}, \code{low} and
-#'   \code{high}, one row per trait of \code{\link{ipip50}}.
+#' @title Describe each Big Five trait
+#' @description Generates one line per trait for the results page: what a high and a low
+#'   score usually mean.
+#' @return data frame with the columns \code{scale}, \code{about}, \code{low} and
+#'   \code{high}, one row per trait of \code{\link{get_ipip50}}
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
-#' trait_info()
-#' trait_info()$scale
+#' generate_trait_info()
+#' generate_trait_info()$scale
 #' }
-trait_info <- function() {
-  data.frame(
+generate_trait_info <- function() {
+  result <- data.frame(
     scale = c("Openness", "Conscientiousness", "Extraversion", "Agreeableness", "Neuroticism"),
     about = c(
       "Curiosity, imagination and interest in ideas, art and new experiences.",
@@ -40,25 +38,25 @@ trait_info <- function() {
     ),
     stringsAsFactors = FALSE
   )
+  return(result)
 }
 ##########################################################################################
-#
+# PERCENTILES
 ##########################################################################################
-#' A percentile in words
-#'
-#' @param p Percentile, 0 to 100.
-#'
-#' @return A character vector such as \code{"higher than about 72\% of people"}.
+#' @title Put a percentile into words
+#' @description Generates a phrase that says how many people score lower or higher.
+#' @param p percentile, 0 to 100
+#' @return character vector such as \code{"higher than about 72\% of people"}
 #' @noRd
-#'
 #' @examples
 #' \dontrun{
-#' percentile_text(p = c(5, 50, 72, 100))
+#' generate_percentile_text(p = c(5, 50, 72, 100))
 #' }
-percentile_text <- function(p) {
+generate_percentile_text <- function(p) {
   p <- pmin(pmax(round(p), 1), 99)
-  ifelse(p >= 50,
+  result <- ifelse(p >= 50,
     sprintf("higher than about %d%% of people", p),
     sprintf("lower than about %d%% of people", 100 - p)
   )
+  return(result)
 }
