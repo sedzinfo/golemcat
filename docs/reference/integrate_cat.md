@@ -1,4 +1,4 @@
-# Numerical integration by the trapezoidal rule
+# Integrate by the trapezoidal rule
 
 Integrates `y = f(x)` over the points `x`, as
 [`catR::integrate.catR()`](https://rdrr.io/pkg/catR/man/integrate.catR.html)
@@ -14,26 +14,32 @@ integrate_cat(x, y)
 
 - x:
 
-  Numeric vector of the points of integration, in increasing order.
+  numeric vector of the points of integration, in increasing order
 
 - y:
 
-  Numeric vector of the values of the function at `x`.
+  numeric vector of the values of the function at `x`
 
 ## Value
 
-The integral, a number.
+integral, a number
+
+## Details
+
+With the points \\x_1 \< \dots \< x_n\\ and the values \\y_i = f(x_i)\\,
+\$\$\int f(x) \\ dx \approx \sum\_{i=1}^{n-1} (x\_{i+1} - x_i)
+\frac{y_i + y\_{i+1}}{2}\$\$
 
 ## See also
 
 Other rating scale model:
-[`Ii_rsm()`](https://sedzinfo.github.io/golemcat/reference/Ii_rsm.md),
-[`Pi_rsm()`](https://sedzinfo.github.io/golemcat/reference/Pi_rsm.md),
-[`density_function()`](https://sedzinfo.github.io/golemcat/reference/density_function.md),
-[`eap_est_rsm()`](https://sedzinfo.github.io/golemcat/reference/eap_est_rsm.md),
-[`eap_se_rsm()`](https://sedzinfo.github.io/golemcat/reference/eap_se_rsm.md),
-[`likelihood_rsm()`](https://sedzinfo.github.io/golemcat/reference/likelihood_rsm.md),
-[`next_item_rsm()`](https://sedzinfo.github.io/golemcat/reference/next_item_rsm.md)
+[`compute_eap_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_eap_rsm.md),
+[`compute_eap_se_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_eap_se_rsm.md),
+[`compute_ii_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_ii_rsm.md),
+[`compute_likelihood_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_likelihood_rsm.md),
+[`compute_next_item_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_next_item_rsm.md),
+[`compute_normal_density()`](https://sedzinfo.github.io/golemcat/reference/compute_normal_density.md),
+[`compute_pi_rsm()`](https://sedzinfo.github.io/golemcat/reference/compute_pi_rsm.md)
 
 ## Examples
 

@@ -70,7 +70,13 @@ installs the packages golemcat needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemcat"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemcat",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemcat) builds golemcat
 from this repository after every change, ready to install on Windows,
@@ -78,7 +84,11 @@ macOS and Linux, and CRAN provides the packages it needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemcat"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemcat")
+```
 
 #### From the release tarball
 
@@ -87,7 +97,11 @@ release](https://github.com/sedzinfo/golemcat/releases/tag/latest) has
 the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemcat/releases/download/latest/golemcat_0.0.0.9000.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemcat/releases/download/latest/golemcat_0.0.0.9000.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -98,19 +112,39 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemcat.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemcat"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemcat")
+```
 
 The PDF report of the app needs [typst](https://typst.app) or
 [quarto](https://quarto.org) installed.
 
 ## Usage
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemcat`](https://sedzinfo.github.io/golemcat/)`)`` `[`run_app`](https://sedzinfo.github.io/golemcat/reference/run_app.md)`(``)`` ``# stops each trait at SE 0.40`` `[`run_app`](https://sedzinfo.github.io/golemcat/reference/run_app.md)`(``se_threshold ``=`` ``0.45``)`` ``# shorter: about 36 of the 50 statements`
+``` r
+
+library(golemcat)
+run_app()                    # stops each trait at SE 0.40
+run_app(se_threshold = 0.45) # shorter: about 36 of the 50 statements
+```
 
 The engine and the session logic are also functions, for scripts and
 simulations:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemcat`](https://sedzinfo.github.io/golemcat/)`)`` ``q`` ``<-`` `[`ipip50`](https://sedzinfo.github.io/golemcat/reference/ipip50.md)`(``)`` ``s`` ``<-`` `[`cat_start`](https://sedzinfo.github.io/golemcat/reference/cat_start.md)`(``bank ``=`` ``q``$``bank``, scales ``=`` ``"Extraversion"``, se_threshold ``=`` ``0.40``)`` ``while`` ``(``s``$``stage`` ``==`` ``"testing"``)`` ``{`` `` `[`cat`](https://rdrr.io/r/base/cat.html)`(`[`cat_item`](https://sedzinfo.github.io/golemcat/reference/cat_item.md)`(``s ``=`` ``s``)``$``question``, ``"\n"``)`` `` ``s`` ``<-`` `[`cat_answer`](https://sedzinfo.github.io/golemcat/reference/cat_answer.md)`(``s ``=`` ``s``, answer ``=`` ``4``)`` ``# the answer, 1 to 5`` ``}`` `[`cat_results`](https://sedzinfo.github.io/golemcat/reference/cat_results.md)`(``s ``=`` ``s``)`` `[`report_pdf`](https://sedzinfo.github.io/golemcat/reference/report_pdf.md)`(``res ``=`` `[`cat_results`](https://sedzinfo.github.io/golemcat/reference/cat_results.md)`(``s ``=`` ``s``)``, file ``=`` ``"profile.pdf"``, bank ``=`` ``q``$``bank``)`` ``# needs typst or quarto`
+``` r
+
+library(golemcat)
+q <- get_ipip50()
+s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.40)
+while (s$stage == "testing") {
+  cat(cat_item(s = s)$question, "\n")
+  s <- cat_answer(s = s, answer = 4) # the answer, 1 to 5
+}
+cat_results(s = s)
+report_pdf(res = cat_results(s = s), file = "profile.pdf", bank = q$bank) # needs typst or quarto
+```
 
 Any questionnaire fitted with the rating scale model of `mirt`
 (`itemtype = "rsm"`) can be read with

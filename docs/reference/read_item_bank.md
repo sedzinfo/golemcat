@@ -1,12 +1,9 @@
 # Read an item bank
 
 Reads the item bank of a questionnaire, fitted with the rating scale
-model of `mirt` (`itemtype = "rsm"`), and converts the coefficients to
+model of `mirt` (`itemtype = "rsm"`), and converts its coefficients to
 the form of the engine
-([`Pi_rsm`](https://sedzinfo.github.io/golemcat/reference/Pi_rsm.md)):
-\\\lambda_j = -c\\ and \\\delta_t = b_t\\. It stops with a message
-naming the problem when the file is not a complete rating scale bank, so
-that an app does not start and then fail on the first answer.
+([`compute_pi_rsm`](https://sedzinfo.github.io/golemcat/reference/compute_pi_rsm.md)).
 
 ## Usage
 
@@ -18,14 +15,19 @@ read_item_bank(items_csv)
 
 - items_csv:
 
-  Path to the csv file, saved as UTF-8.
+  path to the csv file, saved as UTF-8
 
 ## Value
 
-A data frame, one row per item: `scale`, `question`, `stem`, `reverse`,
-`lambdaj`, `delta1` to `delta4`, `prior_mean` (always 0) and `prior_sd`.
+data frame, one row per item: `scale`, `question`, `stem`, `reverse`,
+`lambdaj`, `delta1` to `delta4`, `prior_mean` (always 0) and `prior_sd`
 
 ## Details
+
+The conversion is \\\lambda_j = -c\\ and \\\delta_t = b_t\\. It stops
+with a message naming the problem when the file is not a complete rating
+scale bank, so that an app does not start and then fail on the first
+answer.
 
 The csv has one row per item, with the columns `scale` and `question`
 (the text of the item); `a1`, `b1` to `b4` and `c`, the coefficients of
@@ -38,7 +40,7 @@ before the fit. Other columns are ignored.
 ## See also
 
 Other item bank:
-[`ipip50()`](https://sedzinfo.github.io/golemcat/reference/ipip50.md),
+[`get_ipip50()`](https://sedzinfo.github.io/golemcat/reference/get_ipip50.md),
 [`read_likert()`](https://sedzinfo.github.io/golemcat/reference/read_likert.md),
 [`validate_item_bank_against_mirt()`](https://sedzinfo.github.io/golemcat/reference/validate_item_bank_against_mirt.md)
 

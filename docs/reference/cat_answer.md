@@ -15,15 +15,15 @@ cat_answer(s, answer)
 
 - s:
 
-  A CAT session.
+  CAT session
 
 - answer:
 
-  The answer, 1 to 5, as shown to the person (before any reversal).
+  answer, 1 to 5, as shown to the person (before any reversal)
 
 ## Value
 
-The updated session.
+the updated session
 
 ## See also
 
@@ -35,7 +35,7 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+s <- cat_start(bank = get_ipip50()$bank, scales = "Openness")
 s <- cat_answer(s = s, answer = 5)
 s$progress
 #>      scale total answered     theta        se      status

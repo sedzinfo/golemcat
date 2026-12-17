@@ -1,8 +1,8 @@
-# Take the test tab - UI
+# Build the Take the test tab
 
-The questionnaire as the person taking it sees it: an introduction, one
-statement at a time with a progress bar, and at the end a profile of the
-five traits.
+Builds the questionnaire as the person taking it sees it: an
+introduction, one statement at a time with a progress bar, and at the
+end a profile of the five traits.
 
 ## Usage
 
@@ -14,16 +14,19 @@ mod_test_ui(id)
 
 - id:
 
-  Character. Module namespace id.
+  module namespace id, a string
 
 ## Value
 
-A `tagList` of Shiny UI elements.
+`tagList` of Shiny UI elements
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-shiny::fluidPage(mod_test_ui(id = "test"))
-} # }
+shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
+#> <div class="container-fluid">
+#>   <div class="container py-4" style="max-width: 760px;">
+#>     <div id="test-page" class="shiny-html-output"></div>
+#>   </div>
+#> </div>
 ```

@@ -1,7 +1,8 @@
-# Footer with the links of the cookie banner
+# Build the footer with the links of the cookie banner
 
-"Cookie settings" opens the banner again, so that visitors can change
-their choice at any time, as the privacy note promises.
+Builds a footer whose "Cookie settings" link opens the banner again, so
+that visitors can change their choice at any time, as the privacy note
+promises.
 
 ## Usage
 
@@ -11,7 +12,7 @@ analytics_footer()
 
 ## Value
 
-A `div` for the bottom of the page.
+`div` for the bottom of the page
 
 ## Examples
 

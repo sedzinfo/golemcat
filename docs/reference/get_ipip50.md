@@ -1,25 +1,28 @@
-# The IPIP-50 Big Five questionnaire
+# Get the IPIP-50 Big Five questionnaire
 
-The questionnaire built into the app: the 50 items of the IPIP Big-Five
-Factor Markers (Goldberg, 1992; public domain), 10 per trait, with the
-coefficients of a rating scale model fitted with `mirt` to each trait
-separately, on the responses of 19,718 people to the Big Five test of
-the Open-Source Psychometrics Project. The 18 reverse-keyed items were
-reversed (6 - answer) before the fit.
+Gets the questionnaire built into the app: the 50 items of the IPIP
+Big-Five Factor Markers (Goldberg, 1992; public domain), 10 per trait.
 
 ## Usage
 
 ``` r
-ipip50()
+get_ipip50()
 ```
 
 ## Value
 
-A list: `bank`, the item bank (see
+list of `bank`, the item bank (see
 [`read_item_bank`](https://sedzinfo.github.io/golemcat/reference/read_item_bank.md)),
 with the traits in the order Openness, Conscientiousness, Extraversion,
 Agreeableness, Neuroticism, and `likert`, the five answer options (see
-[`read_likert`](https://sedzinfo.github.io/golemcat/reference/read_likert.md)).
+[`read_likert`](https://sedzinfo.github.io/golemcat/reference/read_likert.md))
+
+## Details
+
+The coefficients are those of a rating scale model fitted with `mirt` to
+each trait separately, on the responses of 19,718 people to the Big Five
+test of the Open-Source Psychometrics Project. The 18 reverse-keyed
+items were reversed (6 - answer) before the fit.
 
 ## See also
 
@@ -31,7 +34,7 @@ Other item bank:
 ## Examples
 
 ``` r
-q <- ipip50()
+q <- get_ipip50()
 table(q$bank$scale)
 #> 
 #>     Agreeableness Conscientiousness      Extraversion       Neuroticism          Openness 

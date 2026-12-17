@@ -1,22 +1,7 @@
 # Run the app
 
 Starts the app, an adaptive (CAT) test of the Big Five personality
-traits with the 50 statements of the IPIP Big-Five Factor Markers. It
-has two tabs:
-
-- Take the test:
-
-  The questionnaire as a respondent sees it: one statement at a time,
-  and at the end a profile of the five traits, each as a percentile of
-  the calibration sample, and a PDF report of the profile.
-
-- About:
-
-  How the test works, the acknowledgments and the references.
-
-The workings of an adaptive test, step by step and under six IRT models,
-are in the CAT tab of golemirt
-(<https://sedzinfo-golemirt.share.connect.posit.cloud/>).
+traits with the 50 statements of the IPIP Big-Five Factor Markers.
 
 ## Usage
 
@@ -37,21 +22,21 @@ run_app(
 
 - se_threshold:
 
-  Standardized standard error at which a trait stops in the Take the
-  test tab. The default 0.40 aims at a reliability of about .84 per
-  trait and uses about 43 of the 50 statements; 0.45 uses about 36.
+  standardized standard error at which a trait stops in the Take the
+  test tab: the default 0.40 aims at a reliability of about .84 per
+  trait and uses about 43 of the 50 statements; 0.45 uses about 36
 
 - analytics:
 
   `TRUE` to add Google Analytics, through the cookie banner shared with
   the sites of sedzinfo.github.io, which loads it only after the visitor
-  accepts. Meant for the public deployment (see `app.R`); off by
-  default, so that running the app yourself sends nothing.
+  accepts; meant for the public deployment (see `app.R`), off by
+  default, so that running the app yourself sends nothing
 
 - keep_alive:
 
   `TRUE` to ping the server every 15 seconds while the page is open, so
-  that proxies do not close idle connections.
+  that proxies do not close idle connections
 
 - onStart:
 
@@ -85,18 +70,36 @@ run_app(
 
 - ...:
 
-  Arguments passed on to `golem_opts`; see
-  [`?golem::get_golem_options`](https://thinkr-open.github.io/golem/reference/get_golem_options.html).
+  arguments passed on to `golem_opts`; see
+  [`?golem::get_golem_options`](https://thinkr-open.github.io/golem/reference/get_golem_options.html)
 
 ## Value
 
-A `shiny.appobj`: printed, it starts the app.
+`shiny.appobj`, which starts the app when printed
+
+## Details
+
+The app has two tabs:
+
+- Take the test:
+
+  The questionnaire as a respondent sees it: one statement at a time,
+  and at the end a profile of the five traits, each as a percentile of
+  the calibration sample, and a PDF report of the profile.
+
+- About:
+
+  How the test works, the acknowledgments and the references.
+
+The workings of an adaptive test, step by step and under six IRT models,
+are in the CAT tab of golemirt
+(<https://sedzinfo-golemirt.share.connect.posit.cloud/>).
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+if (FALSE) { # interactive()
 run_app()
 run_app(se_threshold = 0.45, options = list(port = 8080))
-} # }
+}
 ```

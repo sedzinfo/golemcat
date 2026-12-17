@@ -1,6 +1,6 @@
-# The item to show now
+# Get the item to show now
 
-The item to show now
+Gives the scale, the stem and the question of the current item.
 
 ## Usage
 
@@ -12,12 +12,12 @@ cat_item(s)
 
 - s:
 
-  A CAT session.
+  CAT session
 
 ## Value
 
-A list with the `scale`, the `stem` (`NA` when the bank has none) and
-the `question` of the current item, or `NULL` when the test is done.
+list with the `scale`, the `stem` (`NA` when the bank has none) and the
+`question` of the current item, or `NULL` when the test is done
 
 ## See also
 
@@ -29,7 +29,7 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(bank = ipip50()$bank, scales = "Openness")
+s <- cat_start(bank = get_ipip50()$bank, scales = "Openness")
 cat_item(s = s)
 #> $scale
 #> [1] "Openness"
