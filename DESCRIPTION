@@ -1,8 +1,8 @@
 Package: golemcat
 Title: Computerized Adaptive Testing of the Big Five with the Rating Scale Model
 Version: 0.0.0.9000
-Authors@R: person("Dimitrios", "Zacharatos", email = "dzacharatos@yahoo.com", role = c("aut", "cre"))
-Maintainer: Dimitrios Zacharatos <dzacharatos@yahoo.com>
+Authors@R: person("Dimitrios", "Zacharatos", email = "dzacharatos@hotmail.com", role = c("aut", "cre"))
+Maintainer: Dimitrios Zacharatos <dzacharatos@hotmail.com>
 Description: A 'shiny' application, built as a 'golem' package, that gives the
     50 statements of the IPIP Big-Five Factor Markers as a computerized
     adaptive test (CAT). Each trait is scored with the rating scale model,
