@@ -20,7 +20,7 @@ list with `cmd`, the program, and `args`, the arguments that go before
 ``` r
 golemcat:::get_typst_command()
 #> $cmd
-#> [1] "/usr/local/bin/typst"
+#> [1] "/home/dimitrios/.local/bin/typst"
 #> 
 #> $args
 #> character(0)

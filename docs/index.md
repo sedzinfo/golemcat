@@ -71,7 +71,6 @@ installs the packages golemcat needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemcat",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -85,7 +84,6 @@ macOS and Linux, and CRAN provides the packages it needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemcat")
 ```
@@ -98,7 +96,6 @@ the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemcat/releases/download/latest/golemcat_0.0.0.9000.tar.gz")
 ```
@@ -113,7 +110,6 @@ git clone https://github.com/sedzinfo/golemcat.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemcat")
 ```
@@ -124,7 +120,6 @@ The PDF report of the app needs [typst](https://typst.app) or
 ## Usage
 
 ``` r
-
 library(golemcat)
 run_app()                    # stops each trait at SE 0.40
 run_app(se_threshold = 0.45) # shorter: about 36 of the 50 statements
@@ -134,7 +129,6 @@ The engine and the session logic are also functions, for scripts and
 simulations:
 
 ``` r
-
 library(golemcat)
 q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.40)
@@ -196,17 +190,17 @@ standardized):
 
 ## Development
 
-| File | Contents |
-|----|----|
-| `R/run_app.R` | [`run_app()`](https://sedzinfo.github.io/golemcat/reference/run_app.md), with the help page that describes every tab |
-| `R/app_ui.R`, `R/app_server.R` | The navbar with the two tabs, and the server, which starts the modules |
-| `R/mod_test.R`, `R/mod_about.R` | One Shiny module per tab |
-| `R/fct_rsm.R` | The rating scale model engine: probabilities, information, item selection, EAP |
-| `R/fct_item_bank.R` | Reading and checking item banks, and the IPIP-50 |
-| `R/fct_cat.R` | The CAT session: start, next item, answer, results |
-| `R/fct_report.R`, `inst/report/` | The PDF report: the typst template and its fonts (Manrope, SIL Open Font License) |
-| `inst/extdata/` | The IPIP-50 item bank and answer options |
-| `tests/testthat/` | Tests of the engine (against catR), the item bank, the session, the report, the modules and the page |
+| File                             | Contents                                                                                                             |
+|----------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| `R/run_app.R`                    | [`run_app()`](https://sedzinfo.github.io/golemcat/reference/run_app.md), with the help page that describes every tab |
+| `R/app_ui.R`, `R/app_server.R`   | The navbar with the two tabs, and the server, which starts the modules                                               |
+| `R/mod_test.R`, `R/mod_about.R`  | One Shiny module per tab                                                                                             |
+| `R/fct_rsm.R`                    | The rating scale model engine: probabilities, information, item selection, EAP                                       |
+| `R/fct_item_bank.R`              | Reading and checking item banks, and the IPIP-50                                                                     |
+| `R/fct_cat.R`                    | The CAT session: start, next item, answer, results                                                                   |
+| `R/fct_report.R`, `inst/report/` | The PDF report: the typst template and its fonts (Manrope, SIL Open Font License)                                    |
+| `inst/extdata/`                  | The IPIP-50 item bank and answer options                                                                             |
+| `tests/testthat/`                | Tests of the engine (against catR), the item bank, the session, the report, the modules and the page                 |
 
 Run the tests with
 [`devtools::test()`](https://devtools.r-lib.org/reference/test.html) and

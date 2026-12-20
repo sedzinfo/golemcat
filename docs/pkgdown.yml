@@ -1,8 +1,8 @@
-pandoc: '3.10'
+pandoc: 3.1.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles: {}
-last_built: 2026-12-17T13:06Z
+last_built: 2026-12-20T19:09Z
 urls:
   reference: https://sedzinfo.github.io/golemcat/reference
   article: https://sedzinfo.github.io/golemcat/articles
