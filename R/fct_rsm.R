@@ -73,14 +73,17 @@ integrate_cat <- function(x, y) {
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
 #'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
 #' )
 #' compute_pi_rsm(theta = 0, bank = bank)$Pi
-#' rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi) # each item's probabilities add up to 1
+#' # each item's probabilities add up to 1
+#' rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi)
 compute_pi_rsm <- function(theta, bank, D = 1) {
   bank <- rbind(bank)
   ncat <- ncol(bank)
@@ -125,7 +128,9 @@ compute_pi_rsm <- function(theta, bank, D = 1) {
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
@@ -167,7 +172,9 @@ compute_ii_rsm <- function(theta, bank, D = 1) {
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
@@ -180,11 +187,22 @@ compute_ii_rsm <- function(theta, bank, D = 1) {
 #' administered <- c()
 #' theta <- 0
 #' for (step in 1:4) {
-#'   item <- compute_next_item_rsm(theta = theta, bank = bank, out = administered)$item
+#'   item <- compute_next_item_rsm(
+#'     theta = theta,
+#'     bank = bank,
+#'     out = administered
+#'   )$item
 #'   administered <- c(administered, item)
 #'   responses <- c(responses, 4) # the answer, scored 0 to 4
-#'   theta <- compute_eap_rsm(bank = bank[administered, , drop = FALSE], x = responses)
-#'   se <- compute_eap_se_rsm(theta = theta, bank = bank[administered, , drop = FALSE], x = responses)
+#'   theta <- compute_eap_rsm(
+#'     bank = bank[administered, , drop = FALSE],
+#'     x = responses
+#'   )
+#'   se <- compute_eap_se_rsm(
+#'     theta = theta,
+#'     bank = bank[administered, , drop = FALSE],
+#'     x = responses
+#'   )
 #'   cat(
 #'     "step", step, "item", item, "theta", round(theta, digits = 4),
 #'     "se", round(se, digits = 4), "\n"
@@ -218,7 +236,9 @@ compute_next_item_rsm <- function(theta, bank, out = NULL, D = 1, randomesque = 
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
@@ -253,7 +273,9 @@ compute_likelihood_rsm <- function(theta, bank, x, D = 1) {
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
@@ -300,14 +322,20 @@ compute_eap_rsm <- function(bank, x, D = 1, priorPar = c(0, 1), lower = -4, uppe
 #' bank <- matrix(
 #'   data = c(
 #'     -0.560, -0.230, 1.559, 0.071, 0.129,
-#'     rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+#'     rep(x = 1.715, times = 5),
+#'     rep(x = 0.461, times = 5),
+#'     rep(x = -1.265, times = 5),
 #'     rep(x = -0.687, times = 5)
 #'   ),
 #'   nrow = 5,
 #'   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
 #' )
 #' x <- c(4, 3, 2, 1, 0)
-#' compute_eap_se_rsm(theta = compute_eap_rsm(bank = bank, x = x), bank = bank, x = x)
+#' compute_eap_se_rsm(
+#'   theta = compute_eap_rsm(bank = bank, x = x),
+#'   bank = bank,
+#'   x = x
+#' )
 compute_eap_se_rsm <- function(theta, bank, x, D = 1, priorPar = c(0, 1), lower = -4, upper = 4, nqp = 33) {
   g <- function(s) {
     res <- NULL

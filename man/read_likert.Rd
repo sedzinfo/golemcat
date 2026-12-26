@@ -22,7 +22,11 @@ The answer \code{v} is scored as category \code{v - 1} of the rating scale model
   there must be exactly the values 1 to 5.
 }
 \examples{
-read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
+read_likert(likert_csv = system.file(
+  "extdata",
+  "ipip50_likert.csv",
+  package = "golemcat"
+))
 }
 \seealso{
 Other item bank:

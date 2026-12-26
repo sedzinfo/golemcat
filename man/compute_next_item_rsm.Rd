@@ -41,7 +41,9 @@ Among the available items \eqn{A}, the next item is
 bank <- matrix(
   data = c(
     -0.560, -0.230, 1.559, 0.071, 0.129,
-    rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+    rep(x = 1.715, times = 5),
+    rep(x = 0.461, times = 5),
+    rep(x = -1.265, times = 5),
     rep(x = -0.687, times = 5)
   ),
   nrow = 5,
@@ -54,11 +56,22 @@ responses <- c()
 administered <- c()
 theta <- 0
 for (step in 1:4) {
-  item <- compute_next_item_rsm(theta = theta, bank = bank, out = administered)$item
+  item <- compute_next_item_rsm(
+    theta = theta,
+    bank = bank,
+    out = administered
+  )$item
   administered <- c(administered, item)
   responses <- c(responses, 4) # the answer, scored 0 to 4
-  theta <- compute_eap_rsm(bank = bank[administered, , drop = FALSE], x = responses)
-  se <- compute_eap_se_rsm(theta = theta, bank = bank[administered, , drop = FALSE], x = responses)
+  theta <- compute_eap_rsm(
+    bank = bank[administered, , drop = FALSE],
+    x = responses
+  )
+  se <- compute_eap_se_rsm(
+    theta = theta,
+    bank = bank[administered, , drop = FALSE],
+    x = responses
+  )
   cat(
     "step", step, "item", item, "theta", round(theta, digits = 4),
     "se", round(se, digits = 4), "\n"

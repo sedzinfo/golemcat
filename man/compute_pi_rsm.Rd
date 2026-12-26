@@ -35,14 +35,17 @@ The probability of category \eqn{k} of item \eqn{j} is
 bank <- matrix(
   data = c(
     -0.560, -0.230, 1.559, 0.071, 0.129,
-    rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+    rep(x = 1.715, times = 5),
+    rep(x = 0.461, times = 5),
+    rep(x = -1.265, times = 5),
     rep(x = -0.687, times = 5)
   ),
   nrow = 5,
   dimnames = list(1:5, c("lambdaj", "delta1", "delta2", "delta3", "delta4"))
 )
 compute_pi_rsm(theta = 0, bank = bank)$Pi
-rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi) # each item's probabilities add up to 1
+# each item's probabilities add up to 1
+rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi)
 }
 \seealso{
 Other rating scale model:

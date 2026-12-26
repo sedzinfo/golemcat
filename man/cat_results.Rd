@@ -24,7 +24,10 @@ The percentile is the share of the population of the calibration sample
   of the standardized ability \eqn{\theta}.
 }
 \examples{
-s <- cat_start(bank = get_ipip50()$bank, scales = c("Openness", "Neuroticism"))
+s <- cat_start(
+  bank = get_ipip50()$bank,
+  scales = c("Openness", "Neuroticism")
+)
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 cat_results(s = s)
 }

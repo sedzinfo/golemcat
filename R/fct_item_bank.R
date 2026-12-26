@@ -97,7 +97,11 @@ read_item_bank <- function(items_csv) {
 #' @family item bank
 #' @export
 #' @examples
-#' read_likert(likert_csv = system.file("extdata", "ipip50_likert.csv", package = "golemcat"))
+#' read_likert(likert_csv = system.file(
+#'   "extdata",
+#'   "ipip50_likert.csv",
+#'   package = "golemcat"
+#' ))
 read_likert <- function(likert_csv) {
   l <- utils::read.csv(likert_csv, fileEncoding = "UTF-8", stringsAsFactors = FALSE)
   if (!all(c("value", "label") %in% names(l))) stop(likert_csv, " must have columns value and label", call. = FALSE)

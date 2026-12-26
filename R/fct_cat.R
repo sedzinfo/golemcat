@@ -28,7 +28,8 @@
 #' @examples
 #' q <- get_ipip50()
 #' s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
-#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+#' # always "Moderately accurate"
+#' while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
 #' cat_results(s = s)
 #' s$log
 cat_start <- function(bank, scales = unique(bank$scale), se_threshold = 0.45) {
@@ -194,7 +195,10 @@ cat_answer <- function(s, answer) {
 #' @family CAT session
 #' @export
 #' @examples
-#' s <- cat_start(bank = get_ipip50()$bank, scales = c("Openness", "Neuroticism"))
+#' s <- cat_start(
+#'   bank = get_ipip50()$bank,
+#'   scales = c("Openness", "Neuroticism")
+#' )
 #' while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 #' cat_results(s = s)
 cat_results <- function(s) {
