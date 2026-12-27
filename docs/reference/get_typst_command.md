@@ -20,7 +20,7 @@ list with `cmd`, the program, and `args`, the arguments that go before
 ``` r
 golemcat:::get_typst_command()
 #> $cmd
-#> [1] "/home/dimitrios/.local/bin/typst"
+#> [1] "C:\\Users\\dzach\\AppData\\Local\\MICROS~1\\WinGet\\Packages\\TYPSTT~1.SOU\\TYPST-~1\\typst.exe"
 #> 
 #> $args
 #> character(0)

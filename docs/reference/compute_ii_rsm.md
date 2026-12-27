@@ -56,7 +56,9 @@ Other rating scale model:
 bank <- matrix(
   data = c(
     -0.560, -0.230, 1.559, 0.071, 0.129,
-    rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+    rep(x = 1.715, times = 5),
+    rep(x = 0.461, times = 5),
+    rep(x = -1.265, times = 5),
     rep(x = -0.687, times = 5)
   ),
   nrow = 5,

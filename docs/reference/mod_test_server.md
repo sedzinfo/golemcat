@@ -39,7 +39,11 @@ if (FALSE) { # interactive()
 # the module on a page of its own, without the styles of the app
 ui <- shiny::fluidPage(golemcat:::mod_test_ui(id = "test"))
 server <- function(input, output, session) {
-  golemcat:::mod_test_server(id = "test", questionnaire = get_ipip50(), se_threshold = 0.40)
+  golemcat:::mod_test_server(
+    id = "test",
+    questionnaire = get_ipip50(),
+    se_threshold = 0.40
+  )
 }
 shiny::shinyApp(ui = ui, server = server)
 }

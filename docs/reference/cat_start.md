@@ -62,7 +62,8 @@ Other CAT session:
 ``` r
 q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = "Extraversion", se_threshold = 0.45)
-while (s$stage == "testing") s <- cat_answer(s = s, answer = 4) # always "Moderately accurate"
+# always "Moderately accurate"
+while (s$stage == "testing") s <- cat_answer(s = s, answer = 4)
 cat_results(s = s)
 #>          scale     theta        se percentile answered total    status
 #> 1 Extraversion 0.3236773 0.4318709   62.69088        4    10 completed

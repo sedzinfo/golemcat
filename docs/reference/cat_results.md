@@ -36,7 +36,10 @@ Other CAT session:
 ## Examples
 
 ``` r
-s <- cat_start(bank = get_ipip50()$bank, scales = c("Openness", "Neuroticism"))
+s <- cat_start(
+  bank = get_ipip50()$bank,
+  scales = c("Openness", "Neuroticism")
+)
 while (s$stage == "testing") s <- cat_answer(s = s, answer = 2)
 cat_results(s = s)
 #>         scale      theta        se percentile answered total    status

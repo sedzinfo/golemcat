@@ -45,6 +45,12 @@ It needs the 'typst' command line (see
 ``` r
 q <- get_ipip50()
 s <- cat_start(bank = q$bank, scales = unique(q$bank$scale))
-while (s$stage == "testing") s <- cat_answer(s = s, answer = sample(x = 1:5, size = 1))
-report_pdf(res = cat_results(s = s), file = tempfile(fileext = ".pdf"), bank = q$bank)
+while (s$stage == "testing") {
+  s <- cat_answer(s = s, answer = sample(x = 1:5, size = 1))
+}
+report_pdf(
+  res = cat_results(s = s),
+  file = tempfile(fileext = ".pdf"),
+  bank = q$bank
+)
 ```

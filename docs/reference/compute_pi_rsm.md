@@ -58,7 +58,9 @@ Other rating scale model:
 bank <- matrix(
   data = c(
     -0.560, -0.230, 1.559, 0.071, 0.129,
-    rep(x = 1.715, times = 5), rep(x = 0.461, times = 5), rep(x = -1.265, times = 5),
+    rep(x = 1.715, times = 5),
+    rep(x = 0.461, times = 5),
+    rep(x = -1.265, times = 5),
     rep(x = -0.687, times = 5)
   ),
   nrow = 5,
@@ -71,7 +73,8 @@ compute_pi_rsm(theta = 0, bank = bank)$Pi
 #> Item3 0.95403130 0.03611457 0.004790796 0.003570467 0.001492864
 #> Item4 0.45604320 0.07644622 0.044906724 0.148203679 0.274400176
 #> Item5 0.50098691 0.07924783 0.043929232 0.136808204 0.239027827
-rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi) # each item's probabilities add up to 1
+# each item's probabilities add up to 1
+rowSums(compute_pi_rsm(theta = 0, bank = bank)$Pi)
 #> Item1 Item2 Item3 Item4 Item5 
 #>     1     1     1     1     1 
 ```
